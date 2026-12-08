@@ -30,17 +30,38 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <h1 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
               <Link href="/">Next.js Demo</Link>
             </h1>
-            <nav>
+            <nav className="flex gap-2">
               <Link
-                href="/blog"
+                href="/pokemon"
                 className="text-sm font-medium text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
               >
-                Blog
+                Pokemon
+              </Link>
+              <Link
+                href="/team"
+                className="text-sm font-medium text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+              >
+                Team
               </Link>
             </nav>
           </div>
         </header>
         {children}
+        <footer className="mt-auto border-t border-zinc-200 dark:border-zinc-800">
+          <div className="mx-auto flex w-full max-w-2xl flex-col items-center justify-between gap-3 px-6 py-6 text-sm text-zinc-500 sm:flex-row dark:text-zinc-400">
+            <p>
+              Data from{" "}
+              <a
+                href="https://pokeapi.co"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-zinc-700 underline-offset-4 hover:underline dark:text-zinc-300"
+              >
+                PokéAPI
+              </a>
+            </p>
+          </div>
+        </footer>
       </body>
     </html>
   );
