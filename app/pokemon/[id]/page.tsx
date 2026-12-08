@@ -1,4 +1,3 @@
-import Image from "next/image";
 import ShinyToggle from "./ShinyToggle";
 import teamStore from "@/app/team/teamStore";
 
