@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import NavLink from "./components/NavLink";
 import Link from "next/link";
 import "./globals.css";
 
@@ -31,18 +32,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/">Next.js Demo</Link>
             </h1>
             <nav className="flex gap-2">
-              <Link
+              <NavLink
                 href="/pokemon"
-                className="text-sm font-medium text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
               >
                 Pokemon
-              </Link>
-              <Link
+              </NavLink>
+              <NavLink
                 href="/team"
-                className="text-sm font-medium text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
               >
                 Team
-              </Link>
+              </NavLink>
             </nav>
           </div>
         </header>
