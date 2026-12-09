@@ -14,6 +14,16 @@ type Pokemon = {
     }
 }
 
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
+    const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
+    const pokemon: Pokemon = await res.json();
+
+    return {
+        title: `#${id} ${pokemon.name}`
+    }
+}
+
 export default async function PokemonDetailPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
     const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
@@ -28,10 +38,10 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
         <section className="mx-auto mt-10 w-72 rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-lg">
             <div className="mb-4 flex justify-center rounded-xl bg-gray-100">
                 {pokemon.sprites.front_default && (
-                    <ShinyToggle 
-                        normal={pokemon.sprites.front_default} 
-                        shiny={pokemon.sprites.front_shiny} 
-                        name={pokemon.name} 
+                    <ShinyToggle
+                        normal={pokemon.sprites.front_default}
+                        shiny={pokemon.sprites.front_shiny}
+                        name={pokemon.name}
                     />
                 )}
             </div>

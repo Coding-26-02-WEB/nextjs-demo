@@ -1,4 +1,10 @@
 import teamStore from "./teamStore";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Mein Pokemon Team",
+  description: "Pokemon Liste und Suche",
+};
 
 export default function TeamPage() {
     return (
