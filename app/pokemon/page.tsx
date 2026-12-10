@@ -13,8 +13,6 @@ export default async function PokemonPage({ searchParams }: { searchParams: Prom
     const { q } = await searchParams;
     const res = await fetch("https://pokeapi.co/api/v2/pokemon?limit=150");
     const { results }: PokemonListResponse = await res.json();
-    await new Promise(r => setTimeout(r, 2000));
-    throw new Error("Den Fehler habe ich selbst produziert!")
 
     const list = results.filter(pokemon => 
         pokemon.name.toLowerCase().includes((q?.toLowerCase() ?? ""))

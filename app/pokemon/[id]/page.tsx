@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import ShinyToggle from "./ShinyToggle";
 import teamStore from "@/app/team/teamStore";
 
@@ -27,6 +28,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function PokemonDetailPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
     const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
+    if (!res.ok) {
+        notFound();
+    }
     const pokemon: Pokemon = await res.json();
 
     async function addToTeam(name: string) {
