@@ -8,7 +8,6 @@ type TypeListResponse = {
 }
 
 export default async function TypesPage() {
-    // Die API liefert standardmäßig nur 20 Einträge, es gibt aber mehr Typen.
     const res = await fetch("https://pokeapi.co/api/v2/type?limit=100");
     if (!res.ok) {
         throw new Error("Typen konnten nicht geladen werden");
