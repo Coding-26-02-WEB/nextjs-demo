@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import ShinyToggle from "./ShinyToggle";
 import { addToTeam } from "@/app/team/teamStore";
+import { typeBackgroundColors } from "@/app/typeColors";
 
 type Pokemon = {
     name: string
@@ -63,9 +65,13 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
                 {pokemon.types.map(({ type }) => (
                     <li
                         key={type.name}
-                        className="rounded-full bg-gray-800 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white"
                     >
-                        {type.name}
+                        <Link
+                            href={`/types/${encodeURIComponent(type.name)}`}
+                            className={`block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white transition hover:brightness-110 ${typeBackgroundColors[type.name] ?? "bg-gray-800"}`}
+                        >
+                            {type.name}
+                        </Link>
                     </li>
                 ))}
             </ul>
