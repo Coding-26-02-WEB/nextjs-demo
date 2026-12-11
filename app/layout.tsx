@@ -42,6 +42,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               >
                 Team
               </NavLink>
+              <NavLink
+                href="/types"
+              >
+                Types
+              </NavLink>
             </nav>
           </div>
         </header>

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import ShinyToggle from "./ShinyToggle";
 import teamStore from "@/app/team/teamStore";
+import Link from "next/link";
 
 type Pokemon = {
     name: string
@@ -65,7 +66,9 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
                         key={type.name}
                         className="rounded-full bg-gray-800 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white"
                     >
-                        {type.name}
+                        <Link href={`/types/${type.name}`}>
+                        {type.name} 
+                        </Link>
                     </li>
                 ))}
             </ul>
