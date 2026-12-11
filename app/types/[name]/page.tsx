@@ -28,16 +28,14 @@ if (!res.ok) {
     throw new Error("Failed to fetch Pokemon type");
 }  
 
-console.log("res", res);
 const typen: pokemnonTypeResponse = await res.json();
-console.log("type", typen);
 
 function getPokemonById(url: string) {
     const pokemonId = url.split("/").filter(Boolean).pop();
     return pokemonId;
 }
     return (
-    <div>
+    <div className="p-6 flex flex-col gap-3">
         <h2 className="mb-4 text-2xl font-bold">Pokemon Type: {name} #{typen.id}</h2>
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
             {typen.pokemon.map((pokemon) => (
