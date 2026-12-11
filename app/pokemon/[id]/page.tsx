@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import ShinyToggle from "./ShinyToggle";
 import teamStore from "@/app/team/teamStore";
@@ -61,11 +62,13 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
             </form>
             <ul className="flex justify-center gap-2">
                 {pokemon.types.map(({ type }) => (
-                    <li
-                        key={type.name}
-                        className="rounded-full bg-gray-800 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white"
-                    >
-                        {type.name}
+                    <li key={type.name}>
+                        <Link
+                            href={`/types/${type.name}`}
+                            className="rounded-full bg-gray-800 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white"
+                        >
+                            {type.name}
+                        </Link>
                     </li>
                 ))}
             </ul>

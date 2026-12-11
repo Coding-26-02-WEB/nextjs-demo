@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import NavLink from "./components/NavLink";
 import Link from "next/link";
@@ -32,16 +33,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/">Pokedex</Link>
             </h1>
             <nav className="flex gap-2">
-              <NavLink
-                href="/pokemon"
-              >
-                Pokemon
-              </NavLink>
-              <NavLink
-                href="/team"
-              >
-                Team
-              </NavLink>
+              <Suspense fallback={null}>
+                <NavLink
+                  href="/pokemon"
+                >
+                  Pokemon
+                </NavLink>
+                <NavLink
+                  href="/types"
+                >
+                  Typen
+                </NavLink>
+                <NavLink
+                  href="/team"
+                >
+                  Team
+                </NavLink>
+              </Suspense>
             </nav>
           </div>
         </header>
