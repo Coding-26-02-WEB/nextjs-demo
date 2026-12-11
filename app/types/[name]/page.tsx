@@ -16,8 +16,9 @@ type PokemonLink = {
 }
 
 function toPokemonLinks(entries: TypeResponse["pokemon"]): PokemonLink[] {
-    return entries.map((entry) => {
+    return entries.map((entry) => {     
         const id = entry.pokemon.url.split("/").at(-2);
+        if (!id) throw new Error(`Invalid pokemon URL: ${entry.pokemon.url}`);
         return { id, name: entry.pokemon.name };
     });
 }
