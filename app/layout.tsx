@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import NavLink from "./components/NavLink";
 import Link from "next/link";
 import "./globals.css";
+import { Suspense } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,16 +33,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/">Pokedex</Link>
             </h1>
             <nav className="flex gap-2">
-              <NavLink
-                href="/pokemon"
-              >
-                Pokemon
-              </NavLink>
-              <NavLink
-                href="/team"
-              >
-                Team
-              </NavLink>
+              <Suspense>
+                <NavLink
+                  href="/pokemon"
+                >
+                  Pokemon
+                </NavLink>
+                <NavLink
+                  href="/team"
+                >
+                  Team
+                </NavLink>
+              </Suspense>
             </nav>
           </div>
         </header>
