@@ -33,18 +33,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/">Pokedex</Link>
             </h1>
             <nav className="flex gap-2">
-              <Suspense>
-                <NavLink
-                  href="/pokemon"
-                >
-                  Pokemon
-                </NavLink>
-                <NavLink
-                  href="/team"
-                >
-                  Team
-                </NavLink>
-              </Suspense>
+              <NavLink
+                href="/pokemon"
+              >
+                Pokemon
+              </NavLink>
+              <NavLink
+                href="/types"
+              >
+                Types
+              </NavLink>
+              <NavLink
+                href="/team"
+              >
+                Team
+              </NavLink>
             </nav>
           </div>
         </header>
