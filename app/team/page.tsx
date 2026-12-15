@@ -1,5 +1,6 @@
-import { getTeam } from "./teamStore";
+import { getTeam, removeFromTeam } from "./teamStore";
 import { Metadata } from "next";
+import { revalidatePath } from "next/cache";
 
 export const metadata: Metadata = {
   title: "Mein Pokemon Team",
@@ -9,6 +10,12 @@ export const metadata: Metadata = {
 export default async function TeamPage() {
 
     const team = await getTeam();
+
+    async function handleRemoveFromTeam(name: string) {
+        "use server";
+        await removeFromTeam(name);
+        revalidatePath("/team");
+    }
 
     return (
         <div className="p-6">
@@ -28,7 +35,15 @@ export default async function TeamPage() {
                             key={`${name}-${index}`}
                             className="rounded-lg border border-gray-200 p-4 text-center font-semibold capitalize shadow-sm"
                         >
-                            {name}
+                            <p className="mb-3">{name}</p>
+                            <form action={handleRemoveFromTeam.bind(null, name)}>
+                                <button
+                                    type="submit"
+                                    className="w-full cursor-pointer rounded-lg bg-red-500 px-3 py-1 text-sm font-semibold text-white shadow-sm transition hover:bg-red-600 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
+                                >
+                                    Remove
+                                </button>
+                            </form>
                         </li>
                     ))}
                 </ul>
