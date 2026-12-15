@@ -10,3 +10,7 @@ export async function getTeam(): Promise<string[]> {
 export async function addToTeam(name: string) {
     await sql`INSERT INTO team (name) VALUES (${name})`;
 }
+
+export async function removeFromTeam(name: string) {
+    await sql`DELETE FROM team WHERE name = ${name}`;
+}
