@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import NavLink from "./components/NavLink";
 import Link from "next/link";
 import "./globals.css";
+import AuthStatus from "./components/AuthStatus";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 Team
               </NavLink>
             </nav>
+            <AuthStatus />
           </div>
         </header>
         {children}

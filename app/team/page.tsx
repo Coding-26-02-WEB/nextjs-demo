@@ -1,6 +1,9 @@
 import { getTeam, removeFromTeam } from "./teamStore";
 import { Metadata } from "next";
 import { revalidatePath } from "next/cache";
+import { auth } from "../lib/auth/server";
+import { redirect } from "next/navigation";
+import { use } from "react";
 
 export const metadata: Metadata = {
   title: "Mein Pokemon Team",
@@ -9,11 +12,15 @@ export const metadata: Metadata = {
 
 export default async function TeamPage() {
 
-    const team = await getTeam();
+    const { data: session } = await auth.getSession();
+    if (!session) redirect("/auth/sign-in");
+    const userId = session.user.id;
+
+    const team = await getTeam(userId);
 
     async function handleRemoveFromTeam(name: string) {
         "use server";
-        await removeFromTeam(name);
+        await removeFromTeam(userId, name);
         revalidatePath("/team");
     }
 
