@@ -4,11 +4,18 @@ import { revalidatePath } from "next/cache";
 import { auth } from "../lib/auth/server";
 import { redirect } from "next/navigation";
 import { use } from "react";
+import PokemonCard from "@/app/components/PokemonCard";
 
 export const metadata: Metadata = {
   title: "Mein Pokemon Team",
   description: "Pokemon Liste und Suche",
 };
+
+async function getPokemonId(name: string): Promise<number> {
+    const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(name)}`);
+    const pokemon: { id: number } = await res.json();
+    return pokemon.id;
+}
 
 export default async function TeamPage() {
 
@@ -16,7 +23,10 @@ export default async function TeamPage() {
     if (!session) redirect("/auth/sign-in");
     const userId = session.user.id;
 
-    const team = await getTeam(userId);
+    const names = await getTeam(userId);
+    const team = await Promise.all(
+        names.map(async name => ({ name, id: await getPokemonId(name) }))
+    );
 
     async function handleRemoveFromTeam(name: string) {
         "use server";
@@ -36,13 +46,13 @@ export default async function TeamPage() {
                 </p>
             ) : (
                 <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-                    {team.map((name, index) => (
+                    {team.map(({ name, id }, index) => (
                         <li
                             // the same Pokémon can be added twice, so the name alone isn't unique
                             key={`${name}-${index}`}
-                            className="rounded-lg border border-gray-200 p-4 text-center font-semibold capitalize shadow-sm"
+                            className="flex flex-col gap-2"
                         >
-                            <p className="mb-3">{name}</p>
+                            <PokemonCard id={id} name={name} />
                             <form action={handleRemoveFromTeam.bind(null, name)}>
                                 <button
                                     type="submit"

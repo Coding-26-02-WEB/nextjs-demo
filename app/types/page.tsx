@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Search from "./Search";
+import { typeBackgroundColors } from "@/app/utils/typeColors";
 
 type TypeListResponse = {
     results: {
@@ -26,12 +27,12 @@ export default async function TypePage({ searchParams }: { searchParams: Promise
                     const id = type.url.split("/").filter(Boolean).pop();
 
                     return (
-                        <li
-                            key={id}
-                            className="rounded-lg border border-gray-200 p-4 text-center capitalize shadow-sm transition hover:shadow-md"
-                        >
-                            <Link href={`/types/${id}`}>
-                                <span className="block text-sm text-gray-500">#{id}</span>
+                        <li key={id}>
+                            <Link
+                                href={`/types/${id}`}
+                                className={`block h-full rounded-xl p-4 text-center font-semibold capitalize text-white shadow-sm transition hover:-translate-y-1 hover:shadow-md hover:brightness-110 ${typeBackgroundColors[type.name] ?? "bg-gray-800"}`}
+                            >
+                                <span className="block text-sm font-normal text-white/80">#{id}</span>
                                 {type.name}
                             </Link>
                         </li>

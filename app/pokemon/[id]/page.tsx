@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import ShinyToggle from "./ShinyToggle";
 import { addToTeam } from "@/app/team/teamStore";
-import { typeBackgroundColors } from "@/app/typeColors";
+import { typeBackgroundColors } from "@/app/utils/typeColors";
 import { auth } from "@/app/lib/auth/server";
 
 type Pokemon = {

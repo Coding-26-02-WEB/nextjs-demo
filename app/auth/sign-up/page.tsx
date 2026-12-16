@@ -1,18 +1,49 @@
 "use client";
 import Link from "next/link";
 import { authClient } from "@/app/lib/auth/client";
+import { isAuthApiError } from "@neondatabase/auth/next";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export default function SignUpPage() {
 
     const router = useRouter();
+    const [error, setError] = useState<string | null>(null);
+    // React clears the form after the action, so keep what was typed and use it as defaultValue
+    const [values, setValues] = useState({ name: "", email: "" });
 
     async function onSubmit(formData: FormData) {
-        await authClient.signUp.email({
-            name: String(formData.get("name")),
-            email: String(formData.get("email")),
-            password: String(formData.get("password")),
-        })
+        setError(null);
+        setValues({ name: String(formData.get("name")), email: String(formData.get("email")) });
+
+        try {
+            await authClient.signUp.email({
+                name: String(formData.get("name")),
+                email: String(formData.get("email")),
+                password: String(formData.get("password")),
+            })
+        } catch (err) {
+            if (isAuthApiError(err)) {
+                const emailTaken =
+                    err.code === "user_already_exists" ||
+                    err.code === "email_exists" ||
+                    err.message.toLowerCase().includes("already exists");
+                
+                    console.log(err.code);
+
+                if (emailTaken) {
+                    setError("An account with this e-mail already exists.");
+                } else if (err.code === "weak_password") {
+                    setError("Password must be at least 8 characters.");
+                } else {
+                    setError(err.message || "Sign up failed. Please try again.");
+                }
+            } else {
+                setError("Could not reach the server. Please try again.");
+            }
+            return;
+        }
+
         router.replace("/");
     }
 
@@ -22,11 +53,17 @@ export default function SignUpPage() {
             className="mx-auto mt-10 flex w-80 flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-lg"
         >
             <h2 className="text-center text-2xl font-bold text-gray-900">Sign up</h2>
+            {error && (
+                <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+                    {error}
+                </p>
+            )}
             <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">
                 Name
                 <input
                     type="text"
                     name="name"
+                    defaultValue={values.name}
                     placeholder="Ash Ketchum"
                     required
                     className="rounded-lg border border-gray-300 px-3 py-2 font-normal text-gray-900 placeholder:text-gray-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/30"
@@ -37,6 +74,7 @@ export default function SignUpPage() {
                 <input
                     type="email"
                     name="email"
+                    defaultValue={values.email}
                     placeholder="ash@pallet.town"
                     required
                     className="rounded-lg border border-gray-300 px-3 py-2 font-normal text-gray-900 placeholder:text-gray-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/30"
@@ -49,7 +87,6 @@ export default function SignUpPage() {
                     name="password"
                     placeholder="••••••••"
                     required
-                    minLength={8}
                     className="rounded-lg border border-gray-300 px-3 py-2 font-normal text-gray-900 placeholder:text-gray-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/30"
                 />
             </label>

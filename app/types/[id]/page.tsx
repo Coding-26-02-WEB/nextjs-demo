@@ -2,7 +2,8 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { typeTextColors } from "@/app/typeColors";
+import { typeTextColors } from "@/app/utils/typeColors";
+import PokemonCard from "@/app/components/PokemonCard";
 
 type TypeListResponse = {
   results: {
@@ -166,24 +167,7 @@ async function PokemonTypeContent({
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {pokemon.map((entry) => (
             <li key={entry.id}>
-              <Link href={`/pokemon/${entry.id}`} className="block">
-                <article className="h-full rounded-xl border border-gray-200 bg-white p-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-                  <img
-                    src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${entry.id}.png`}
-                    alt={entry.name}
-                    width={96}
-                    height={96}
-                    className="mx-auto h-24 w-24 object-contain"
-                    loading="lazy"
-                  />
-                  <p className="text-xs text-gray-500">
-                    #{String(entry.id).padStart(3, "0")}
-                  </p>
-                  <h2 className="mt-1 font-semibold capitalize text-gray-900">
-                    {entry.name}
-                  </h2>
-                </article>
-              </Link>
+              <PokemonCard id={entry.id!} name={entry.name} />
             </li>
           ))}
         </ul>

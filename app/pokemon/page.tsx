@@ -1,4 +1,4 @@
-import Link from "next/link";
+import PokemonCard from "@/app/components/PokemonCard";
 import RandomButton from "./RandomButton";
 import Search from "./Search";
 
@@ -28,14 +28,8 @@ export default async function PokemonPage({ searchParams }: { searchParams: Prom
                     const id = pokemon.url.split("/").filter(Boolean).pop();
 
                     return (
-                        <li
-                            key={id}
-                            className="rounded-lg border border-gray-200 p-4 text-center capitalize shadow-sm transition hover:shadow-md"
-                        >
-                            <Link href={`/pokemon/${id}`}>
-                                <span className="block text-sm text-gray-500">#{id}</span>
-                                {pokemon.name}
-                            </Link>
+                        <li key={id}>
+                            <PokemonCard id={id!} name={pokemon.name} />
                         </li>
                     );
                 })}

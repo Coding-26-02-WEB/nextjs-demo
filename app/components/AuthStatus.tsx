@@ -1,13 +1,10 @@
 "use client"
 import Link from "next/link";
 import { authClient } from "../lib/auth/client";
+import LogoutButton from "./LogoutButton";
 
 export default function AuthStatus() {
     const { data: session } = authClient.useSession()
-
-    function handleLogout() {
-        authClient.signOut();
-    }
 
     if (!session) return (
         <Link
@@ -19,18 +16,15 @@ export default function AuthStatus() {
     )
     return (
         <div className="flex items-center gap-3">
-            <span
-                className="hidden max-w-40 truncate text-sm text-zinc-500 sm:inline dark:text-zinc-400"
+            <Link
+                href="/profile"
+                className="max-w-40 truncate text-sm text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
                 title={session.user.email}
             >
-                {session.user.email}
-            </span>
-            <button
-                onClick={handleLogout}
-                className="cursor-pointer rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-medium text-zinc-700 transition hover:bg-zinc-100 active:scale-95 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
-            >
-                Logout
-            </button>
+                <span className="sm:hidden">Profile</span>
+                <span className="hidden sm:inline">{session.user.email}</span>
+            </Link>
+            <LogoutButton className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-medium text-zinc-700 transition hover:bg-zinc-100 active:scale-95 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800" />
         </div>
     )
 }
