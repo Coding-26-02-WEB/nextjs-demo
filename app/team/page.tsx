@@ -19,8 +19,7 @@ async function getPokemonId(name: string): Promise<number> {
 export default async function TeamPage() {
 
     const { data: session } = await auth.getSession();
-    if (!session) redirect("/auth/sign-in");
-    const userId = session.user.id;
+    const userId = session!.user.id;
 
     const names = await getTeam(userId);
     const team = await Promise.all(

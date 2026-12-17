@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 
 export default async function ProfilePage() {
     const { data: session } = await auth.getSession();
-    if (!session) redirect("/auth/sign-in");
-    const { user } = session;
+    // if (!session) redirect("/auth/sign-in");
+    const user = session!.user;
 
     const team = await getTeam(user.id);
 

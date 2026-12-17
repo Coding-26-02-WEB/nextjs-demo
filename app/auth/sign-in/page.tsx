@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { auth } from "@/app/lib/auth/server";
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 
 export default function SignInPage() {
     async function onSubmit(formData: FormData) {
