@@ -3,7 +3,6 @@ import { Metadata } from "next";
 import { revalidatePath } from "next/cache";
 import { auth } from "../lib/auth/server";
 import { redirect } from "next/navigation";
-import { use } from "react";
 import PokemonCard from "@/app/components/PokemonCard";
 
 export const metadata: Metadata = {

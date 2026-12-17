@@ -1,38 +1,20 @@
-"use client";
 import Link from "next/link";
-import { authClient } from "@/app/lib/auth/client";
-import { isAuthApiError } from "@neondatabase/auth/next";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { auth } from "@/app/lib/auth/server";
+import { redirect } from "next/navigation";
 
 export default function SignInPage() {
-
-    const router = useRouter();
-    const [error, setError] = useState<string | null>(null);
-    // React clears the form after the action, so keep what was typed and use it as defaultValue
-    const [values, setValues] = useState({ email: "" });
-
     async function onSubmit(formData: FormData) {
-        setError(null);
-        setValues({ email: String(formData.get("email")) });
-
-        try {
-            await authClient.signIn.email({
-                email: String(formData.get("email")),
-                password: String(formData.get("password")),
-            })
-        } catch (err) {
-            if (isAuthApiError(err)) {
-                setError(err.status === 401
-                    ? "Wrong e-mail or password."
-                    : err.message || "Login failed. Please try again.");
-            } else {
-                setError("Could not reach the server. Please try again.");
-            }
-            return;
+        "use server";
+        const { error } = await auth.signIn.email({
+            email: String(formData.get("email")),
+            password: String(formData.get("password")),
+        })
+        if (error) {
+            // TODO: show this to the user (e.g. via useActionState)
+            console.error("Sign-in failed:", error.message);
+            throw new Error(`Sign-in failed: ${error.message}`)
         }
-
-        router.replace("/");
+        redirect("/")
     }
 
     return (
@@ -41,17 +23,11 @@ export default function SignInPage() {
             className="mx-auto mt-10 flex w-80 flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-lg"
         >
             <h2 className="text-center text-2xl font-bold text-gray-900">Login</h2>
-            {error && (
-                <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
-                    {error}
-                </p>
-            )}
             <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">
                 E-Mail
                 <input
                     type="email"
                     name="email"
-                    defaultValue={values.email}
                     placeholder="ash@pallet.town"
                     required
                     className="rounded-lg border border-gray-300 px-3 py-2 font-normal text-gray-900 placeholder:text-gray-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/30"
