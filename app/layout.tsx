@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import NavLink from "./components/NavLink";
 import Link from "next/link";
@@ -49,7 +50,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 Team
               </NavLink>
             </nav>
-            <AuthStatus />
+            <Suspense fallback={<div className="h-8 w-16" />}>
+              <AuthStatus />
+            </Suspense>
           </div>
         </header>
         {children}

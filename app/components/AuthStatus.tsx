@@ -1,10 +1,9 @@
-"use client"
 import Link from "next/link";
-import { authClient } from "../lib/auth/client";
+import { auth } from "../lib/auth/server";
 import LogoutButton from "./LogoutButton";
 
-export default function AuthStatus() {
-    const { data: session } = authClient.useSession()
+export default async function AuthStatus() {
+    const { data: session } = await auth.getSession()
 
     if (!session) return (
         <Link

@@ -8,6 +8,7 @@ export default function LogoutButton({ className }: { className?: string }) {
     async function handleLogout() {
         await authClient.signOut();
         router.replace("/");
+        router.refresh();
     }
 
     return (

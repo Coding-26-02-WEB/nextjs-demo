@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { redirect } from "next/navigation";
 import { auth } from "@/app/lib/auth/server";
 import { getTeam } from "@/app/team/teamStore";
 import LogoutButton from "@/app/components/LogoutButton";
