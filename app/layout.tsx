@@ -30,29 +30,33 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <header className="sticky top-0 z-10 border-b border-zinc-200 bg-white/80 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/80">
           <div className="mx-auto flex w-full max-w-2xl items-center justify-between px-6 py-4">
-            <h1 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-              <Link href="/">Pokedex</Link>
-            </h1>
-            <nav className="flex gap-2">
-              <NavLink
-                href="/pokemon"
-              >
-                Pokemon
-              </NavLink>
-              <NavLink
-                href="/types"
-              >
-                Types
-              </NavLink>
-              <NavLink
-                href="/team"
-              >
-                Team
-              </NavLink>
-            </nav>
-            <Suspense fallback={<div className="h-8 w-16" />}>
-              <AuthStatus />
-            </Suspense>
+            <div className="flex flex-col md:w-full md:justify-between md:flex-row md:items-center md:gap-4">
+              <h1 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+                <Link href="/">Pokedex</Link>
+              </h1>
+              <nav className="flex items-start md:items-center gap-1 md:gap-2">
+                <NavLink
+                  href="/pokemon"
+                >
+                  Pokemon
+                </NavLink>
+                <NavLink
+                  href="/types"
+                >
+                  Types
+                </NavLink>
+                <NavLink
+                  href="/team"
+                >
+                  Team
+                </NavLink>
+
+                <Suspense fallback={<div className="h-8 w-16" />}>
+                  <AuthStatus />
+                </Suspense>
+              </nav>
+            </div>
+            
           </div>
         </header>
         {children}
