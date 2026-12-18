@@ -2,6 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import ShinyToggle from "./ShinyToggle";
 import { addToTeam } from "@/app/team/teamStore";
 import PokemonTypePill from "@/app/components/PokemonTypePill";
+import { PokeballPlaceholder } from "@/app/components/PokemonSprite";
 import { auth } from "@/app/lib/auth/server";
 import { revalidatePath } from "next/cache";
 
@@ -14,8 +15,8 @@ type Pokemon = {
         }
     }[]
     sprites: {
-        front_default: string
-        front_shiny: string
+        front_default: string | null
+        front_shiny: string | null
     }
 }
 
@@ -49,12 +50,14 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
     return (
         <section className="mx-auto mt-10 w-72 rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-lg">
             <div className="mb-4 flex justify-center rounded-xl bg-gray-100">
-                {pokemon.sprites.front_default && (
+                {pokemon.sprites.front_default ? (
                     <ShinyToggle
                         normal={pokemon.sprites.front_default}
                         shiny={pokemon.sprites.front_shiny}
                         name={pokemon.name}
                     />
+                ) : (
+                    <PokeballPlaceholder className="h-48 w-48" />
                 )}
             </div>
             <p className="text-sm text-gray-500">#{pokemon.id}</p>

@@ -1,11 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
+import PokemonSprite, { getPokemonSpriteUrl } from "./PokemonSprite";
 import PokemonTypeIcon from "./PokemonTypeIcon";
 import { typeBackgroundColors } from "@/app/utils/typeColors";
 
-export function getPokemonSpriteUrl(id: string | number) {
-    return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
-}
+export { getPokemonSpriteUrl };
 
 export default function PokemonCard({ id, name, types = [] }: {
     id: string | number;
@@ -17,13 +15,7 @@ export default function PokemonCard({ id, name, types = [] }: {
     return (
         <Link href={`/pokemon/${id}`} className="block h-full">
             <article className={`relative h-full rounded-xl border border-gray-200 bg-white px-4 pb-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md ${hasTypes ? "pt-9" : "pt-4"}`}>
-                <Image
-                    src={getPokemonSpriteUrl(id)}
-                    alt={name}
-                    width={96}
-                    height={96}
-                    className="mx-auto h-24 w-24 object-contain [image-rendering:pixelated]"
-                />
+                <PokemonSprite id={id} name={name} />
                 <p className="text-xs text-gray-500">
                     #{String(id).padStart(3, "0")}
                 </p>
