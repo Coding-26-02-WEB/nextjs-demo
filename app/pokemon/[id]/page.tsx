@@ -1,3 +1,6 @@
+import EvolutionOverview from "./EvolutionOverview";
+import { getEvolutionStages } from "./evolution";
+import { getPokemonSpriteUrl } from "@/app/components/PokemonCard";
 import { notFound, redirect } from "next/navigation";
 import ShinyToggle from "./ShinyToggle";
 import { addToTeam } from "@/app/team/teamStore";
@@ -13,6 +16,7 @@ type Pokemon = {
             name: string
         }
     }[]
+    species: { name: string }
     sprites: {
         front_default: string
         front_shiny: string
@@ -37,6 +41,11 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
     }
     const pokemon: Pokemon = await res.json();
 
+    const stages = (await getEvolutionStages(pokemon.species.name))?.map((stage) => ({
+        ...stage,
+        spriteUrl: /^\d+$/.test(stage.routeId) ? getPokemonSpriteUrl(stage.routeId) : null,
+    }));
+
     async function handleAddToTeam(name: string) {
         "use server";
         const { data: session } = await auth.getSession();
@@ -46,9 +55,19 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
         revalidatePath("/team");
     }
 
-    return (
-        <section className="mx-auto mt-10 w-72 rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-lg">
-            <div className="mb-4 flex justify-center rounded-xl bg-gray-100">
+    return <>
+        <section
+            data-evolution-card
+            className="relative mx-auto mt-10 w-72 rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-lg"
+        >
+            {stages && (
+                <canvas
+                    aria-hidden="true"
+                    data-evolution-bolts
+                    className="pointer-events-none absolute inset-0 z-20 h-full w-full"
+                />
+            )}
+            <div data-evolution-origin className="mb-4 flex justify-center rounded-xl bg-gray-100">
                 {pokemon.sprites.front_default && (
                     <ShinyToggle
                         normal={pokemon.sprites.front_default}
@@ -75,5 +94,7 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
                 ))}
             </ul>
         </section>
-    )
+        {stages && <EvolutionOverview species={pokemon.species.name} stages={stages} />}
+    </>;
+    
 }
