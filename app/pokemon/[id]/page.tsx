@@ -1,8 +1,7 @@
 import { notFound, redirect } from "next/navigation";
-import Link from "next/link";
 import ShinyToggle from "./ShinyToggle";
 import { addToTeam } from "@/app/team/teamStore";
-import { typeBackgroundColors } from "@/app/utils/typeColors";
+import PokemonTypePill from "@/app/components/PokemonTypePill";
 import { auth } from "@/app/lib/auth/server";
 
 type Pokemon = {
@@ -65,17 +64,10 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
                     Add to team
                 </button>
             </form>
-            <ul className="flex justify-center gap-2">
+            <ul className="flex flex-wrap justify-center gap-2">
                 {pokemon.types.map(({ type }) => (
-                    <li
-                        key={type.name}
-                    >
-                        <Link
-                            href={`/types/${encodeURIComponent(type.name)}`}
-                            className={`block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white transition hover:brightness-110 ${typeBackgroundColors[type.name] ?? "bg-gray-800"}`}
-                        >
-                            {type.name}
-                        </Link>
+                    <li key={type.name}>
+                        <PokemonTypePill type={type.name} />
                     </li>
                 ))}
             </ul>
