@@ -60,7 +60,7 @@ export const en = {
         searchPlaceholder: "Search Pokémon…",
         loading: "Loading Pokémon…",
         random: "Random Pokémon",
-        addToTeam: "Add to team",
+        addToTeam: "Add to your team",
         notFound: "Pokémon not found",
         noResults: "No Pokémon found.",
         filterByType: "Filter by type",
