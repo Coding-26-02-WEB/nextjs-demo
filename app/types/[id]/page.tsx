@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { typeTextColors } from "@/app/utils/typeColors";
 import PokemonCard from "@/app/components/PokemonCard";
+import { getTypesByPokemon } from "@/app/lib/pokemonTypes";
 
 type TypeListResponse = {
   results: {
@@ -99,6 +100,9 @@ async function PokemonTypeContent({
     .map(({ pokemon: entry }) => ({ ...entry, id: getPokemonId(entry.url) }))
     .filter((entry) => entry.id)
     .sort((a, b) => Number(a.id) - Number(b.id));
+  const typesByPokemon = pokemon.length
+    ? await getTypesByPokemon().catch(() => undefined)
+    : undefined;
 
   return (
     <main className="mx-auto min-h-screen max-w-6xl px-6 py-12">
@@ -167,7 +171,11 @@ async function PokemonTypeContent({
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {pokemon.map((entry) => (
             <li key={entry.id}>
-              <PokemonCard id={entry.id!} name={entry.name} />
+              <PokemonCard
+                id={entry.id!}
+                name={entry.name}
+                types={typesByPokemon?.get(entry.name) ?? [type.name]}
+              />
             </li>
           ))}
         </ul>
