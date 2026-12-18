@@ -4,6 +4,7 @@ import ShinyToggle from "./ShinyToggle";
 import { addToTeam } from "@/app/team/teamStore";
 import { typeBackgroundColors } from "@/app/utils/typeColors";
 import { auth } from "@/app/lib/auth/server";
+import { revalidatePath } from "next/cache";
 
 type Pokemon = {
     name: string
@@ -42,6 +43,7 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
         if (!session) redirect("/auth/sign-in");
         const userId = session.user.id;
         await addToTeam(userId, name);
+        revalidatePath("/team");
     }
 
     return (
