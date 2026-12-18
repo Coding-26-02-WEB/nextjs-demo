@@ -1,19 +1,55 @@
-"use client"
+"use client";
 
-import { useSearchParams, useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 
 export default function Search() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const q = searchParams.get("q") ?? "";
 
-    const router = useRouter();
-    const q = useSearchParams().get("q") ?? ""
+  const [value, setValue] = useState(q);
+  const timer = useRef<number | undefined>(undefined);
+  const lastSentURL = useRef(q);
 
-    return (
-        <input 
-            type="search"
-            placeholder="Suche Pokemon..."
-            onChange={(e) => router.push(`/pokemon?q=${e.target.value}`)}
-            value={q}
-            className="w-full max-w-xs rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 transition-colors hover:border-zinc-400 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/10 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:hover:border-zinc-500 dark:focus:border-zinc-100 dark:focus:ring-zinc-100/10"
-        />
-    )
+  useEffect(() => {
+    if (q === lastSentURL.current) return;
+
+    window.clearTimeout(timer.current);
+    lastSentURL.current = q;
+    setValue(q);
+  }, [q]);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  function onChange(next: string) {
+    setValue(next);
+    window.clearTimeout(timer.current);
+
+    timer.current = window.setTimeout(() => {
+      const query = next.trim();
+      if (query === lastSentURL.current) return;
+
+      const params = new URLSearchParams(searchParams.toString());
+      if (query) params.set("q", query);
+      else params.delete("q");
+
+      params.delete("page");
+      lastSentURL.current = query;
+      router.replace(`/pokemon${params.size ? `?${params}` : ""}`, {
+        scroll: false,
+      });
+    }, 400);
+  }
+
+  return (
+    <input
+      type="search"
+      aria-label="Pokémon suchen"
+      placeholder="Suche Pokémon..."
+      value={value}
+      onChange={(e) => onChange(e.currentTarget.value)}
+      className="w-full max-w-xs rounded-full border border-zinc-300 px-4 py-2 text-sm dark:border-zinc-700"
+    />
+  );
 }
