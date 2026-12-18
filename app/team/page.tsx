@@ -20,14 +20,18 @@ export default async function TeamPage() {
     const { data: session } = await auth.getSession();
     const userId = session!.user.id;
 
-    const names = await getTeam(userId);
+    const members = await getTeam(userId);
     const team = await Promise.all(
-        names.map(async name => ({ name, id: await getPokemonId(name) }))
+        members.map(async ({ id, name }) => ({
+            id,
+            name,
+            pokemonId: await getPokemonId(name),
+        }))
     );
 
-    async function handleRemoveFromTeam(name: string) {
+    async function handleRemoveFromTeam(id: number) {
         "use server";
-        await removeFromTeam(userId, name);
+        await removeFromTeam(userId, id);
         revalidatePath("/team");
     }
 
@@ -43,14 +47,10 @@ export default async function TeamPage() {
                 </p>
             ) : (
                 <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-                    {team.map(({ name, id }, index) => (
-                        <li
-                            // the same Pokémon can be added twice, so the name alone isn't unique
-                            key={`${name}-${index}`}
-                            className="flex flex-col gap-2"
-                        >
-                            <PokemonCard id={id} name={name} />
-                            <form action={handleRemoveFromTeam.bind(null, name)}>
+                    {team.map(({ id, name, pokemonId }) => (
+                        <li key={id} className="flex flex-col gap-2">
+                            <PokemonCard id={pokemonId} name={name} />
+                            <form action={handleRemoveFromTeam.bind(null, id)}>
                                 <button
                                     type="submit"
                                     className="w-full cursor-pointer rounded-lg bg-red-500 px-3 py-1 text-sm font-semibold text-white shadow-sm transition hover:bg-red-600 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
