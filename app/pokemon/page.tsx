@@ -1,4 +1,5 @@
 import PokemonCard from "@/app/components/PokemonCard";
+import { getTypesByPokemon } from "@/app/lib/pokemonTypes";
 import RandomButton from "./RandomButton";
 import Search from "./Search";
 import TypeFilter from "./TypeFilter";
@@ -13,7 +14,10 @@ type PokemonListResponse = {
 
 export default async function PokemonPage({ searchParams }: { searchParams: Promise<{ q?: string, type?: string }> }) {
     const { q, type } = await searchParams;
-    const res = await fetch("https://pokeapi.co/api/v2/pokemon?limit=150");
+    const [res, typesByPokemon] = await Promise.all([
+        fetch("https://pokeapi.co/api/v2/pokemon?limit=150"),
+        getTypesByPokemon().catch(() => undefined),
+    ]);
     const { results }: PokemonListResponse = await res.json();
 
     const list = (await filterByType(results, type)).filter(pokemon =>
@@ -37,7 +41,7 @@ export default async function PokemonPage({ searchParams }: { searchParams: Prom
 
                     return (
                         <li key={id}>
-                            <PokemonCard id={id!} name={pokemon.name} />
+                            <PokemonCard id={id!} name={pokemon.name} types={typesByPokemon?.get(pokemon.name)} />
                         </li>
                     );
                 }))}

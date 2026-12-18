@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { typeBackgroundColors } from "@/app/utils/typeColors";
+import PokemonTypePill from "@/app/components/PokemonTypePill";
 import { getTypeNames } from "./filterByType";
 
 type Props = {
@@ -18,8 +18,8 @@ function buildHref(type: string | undefined, q: string | undefined) {
   return query ? `/pokemon?${query}` : "/pokemon";
 }
 
-const chipBase =
-  "inline-block rounded-full px-3 py-1 text-xs font-semibold capitalize text-white transition hover:opacity-100";
+const activeFilterStyle = "ring-2 ring-white";
+const inactiveFilterStyle = "opacity-50 hover:opacity-100";
 
 // Async Server Component: lädt die Typen selbst.
 export default async function TypeFilter({ activeType, q }: Props) {
@@ -32,7 +32,7 @@ export default async function TypeFilter({ activeType, q }: Props) {
           <Link
             href={buildHref(undefined, q)}
             aria-current={!activeType ? "page" : undefined}
-            className={`${chipBase} bg-zinc-700 ${!activeType ? "ring-2 ring-white" : "opacity-50"}`}
+            className={`inline-flex items-center rounded-full bg-zinc-700 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white transition ${!activeType ? activeFilterStyle : inactiveFilterStyle}`}
           >
             Alle
           </Link>
@@ -42,13 +42,12 @@ export default async function TypeFilter({ activeType, q }: Props) {
 
           return (
             <li key={type}>
-              <Link
+              <PokemonTypePill
+                type={type}
                 href={buildHref(type, q)}
                 aria-current={isActive ? "page" : undefined}
-                className={`${chipBase} ${typeBackgroundColors[type] ?? "bg-gray-500"} ${isActive ? "ring-2 ring-white" : "opacity-50"}`}
-              >
-                {type}
-              </Link>
+                className={isActive ? activeFilterStyle : inactiveFilterStyle}
+              />
             </li>
           );
         })}
