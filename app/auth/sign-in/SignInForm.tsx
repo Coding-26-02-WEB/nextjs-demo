@@ -3,13 +3,19 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { signInAction, type SignInState } from "./actions";
+import type { MessageCatalog } from "@/app/i18n";
 
 const initialState: SignInState = {
     error: null,
     email: "",
 };
 
-export function SignInForm() {
+type SignInMessages = Pick<
+    MessageCatalog["auth"],
+    "logIn" | "loggingIn" | "email" | "password" | "noAccount" | "signUp"
+>;
+
+export function SignInForm({ messages }: { messages: SignInMessages }) {
     const [state, formAction, isPending] = useActionState(signInAction, initialState);
 
     return (
@@ -17,7 +23,7 @@ export function SignInForm() {
             action={formAction}
             className="mx-auto mt-10 flex w-80 flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-lg"
         >
-            <h2 className="text-center text-2xl font-bold text-gray-900">Login</h2>
+            <h2 className="text-center text-2xl font-bold text-gray-900">{messages.logIn}</h2>
 
             {state.error && (
                 <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
@@ -26,7 +32,7 @@ export function SignInForm() {
             )}
 
             <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">
-                E-Mail
+                {messages.email}
                 <input
                     type="email"
                     name="email"
@@ -37,7 +43,7 @@ export function SignInForm() {
                 />
             </label>
             <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">
-                Password
+                {messages.password}
                 <input
                     type="password"
                     name="password"
@@ -51,12 +57,12 @@ export function SignInForm() {
                 disabled={isPending}
                 className="mt-2 w-full cursor-pointer rounded-lg bg-red-500 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-red-600 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 disabled:cursor-not-allowed disabled:opacity-60"
             >
-                {isPending ? "Logging in..." : "Login"}
+                {isPending ? messages.loggingIn : messages.logIn}
             </button>
             <p className="text-center text-sm text-gray-500">
-                No account yet?{" "}
+                {messages.noAccount}{" "}
                 <Link href="/auth/sign-up" className="font-semibold text-red-500 hover:underline">
-                    Sign up
+                    {messages.signUp}
                 </Link>
             </p>
         </form>

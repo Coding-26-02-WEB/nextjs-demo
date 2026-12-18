@@ -1,6 +1,7 @@
 "use server";
 
 import { auth } from "@/app/lib/auth/server";
+import { getMessages } from "@/app/i18n";
 import { redirect } from "next/navigation";
 
 export type SignInState = {
@@ -22,10 +23,10 @@ export async function signInAction(
 
   if (error) {
     return {
-      error: error.message || "E-Mail oder Passwort ist falsch.",
+      error: error.message || getMessages().auth.invalidCredentials,
       email,
     };
   }
 
-  redirect("/"); 
+  redirect("/");
 }

@@ -12,7 +12,8 @@ const fallbackGlowColor = "#94a3b8";
 
 type EvolutionOverviewProps = {
     species: string;
-    stages: (EvolutionStage & { spriteUrl: string | null })[];
+    heading: string;
+    stages: (EvolutionStage & { spriteUrl: string | null; label: string })[];
 };
 
 function rememberEvolution(species: string) {
@@ -30,7 +31,7 @@ function rememberEvolution(species: string) {
     }
 }
 
-export default function EvolutionOverview({ species, stages }: EvolutionOverviewProps) {
+export default function EvolutionOverview({ species, heading, stages }: EvolutionOverviewProps) {
     const overviewRef = useRef<HTMLElement>(null);
 
     useEffect(() => {
@@ -67,10 +68,10 @@ export default function EvolutionOverview({ species, stages }: EvolutionOverview
     return (
         <section
             ref={overviewRef}
-            aria-label="Entwicklung"
+            aria-label={heading}
             className="mx-auto mt-5 w-full max-w-6xl px-3 pb-6 text-center"
         >
-            <h2 className="mb-3 text-lg font-bold text-white">Entwicklung</h2>
+            <h2 className="mb-3 text-lg font-bold text-white">{heading}</h2>
             <div className="overflow-x-auto px-1 pb-3 pt-1">
                 <ul className="mx-auto flex w-max max-w-none flex-nowrap gap-2">
                     {stages.map((stage) => {
@@ -88,7 +89,7 @@ export default function EvolutionOverview({ species, stages }: EvolutionOverview
                                 )}
                                 <span className="block whitespace-nowrap capitalize">{stage.name}</span>
                                 <span className="mt-1 whitespace-nowrap text-xs font-medium text-gray-600">
-                                    {stage.depth === 0 ? "Grundform" : `${stage.depth}. Entwicklung`}
+                                    {stage.label}
                                 </span>
                             </>
                         );

@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
-export default function Search() {
+export default function Search({ label, placeholder }: { label: string; placeholder: string }) {
   const router = useRouter();
+  const pathname = usePathname();
   const searchParams = useSearchParams();
   const q = searchParams.get("q") ?? "";
 
@@ -35,7 +36,7 @@ export default function Search() {
       else params.delete("q");
 
       lastSentURL.current = query;
-      router.replace(`/pokemon${params.size ? `?${params}` : ""}`, {
+      router.replace(`${pathname}${params.size ? `?${params}` : ""}`, {
         scroll: false,
       });
     }, 400);
@@ -44,8 +45,8 @@ export default function Search() {
   return (
     <input
       type="search"
-      aria-label="Pokémon suchen"
-      placeholder="Suche Pokémon..."
+      aria-label={label}
+      placeholder={placeholder}
       value={value}
       onChange={(e) => onChange(e.currentTarget.value)}
       className="w-full max-w-xs rounded-full border border-zinc-300 px-4 py-2 text-sm dark:border-zinc-700"

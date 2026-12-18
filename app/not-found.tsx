@@ -1,11 +1,13 @@
 import Link from "next/link";
+import { getMessages } from "@/app/i18n";
 
 export default function NotFound() {
+    const messages = getMessages();
     return (
         <div className="flex flex-1 flex-col items-center justify-center gap-3">
-            <p className="text-lg font-medium">Seite nicht gefunden!</p>
+            <p className="text-lg font-medium">{messages.errors.pageNotFound}</p>
             <Link href="/" className="underline underline-offset-4">
-                Zur Startseite
+                {messages.errors.backToHome}
             </Link>
         </div>
     )

@@ -7,6 +7,7 @@ import { addToTeam } from "@/app/team/teamStore";
 import PokemonTypePill from "@/app/components/PokemonTypePill";
 import { auth } from "@/app/lib/auth/server";
 import { revalidatePath } from "next/cache";
+import { getMessages } from "@/app/i18n";
 
 type Pokemon = {
     name: string
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
     if (!res.ok) {
         return {
-            title: "Pokemon not found",
+            title: getMessages().pokemon.notFound,
         }
     }
     const pokemon: Pokemon = await res.json();
@@ -39,6 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 }
 
 export default async function PokemonDetailPage({ params }: { params: Promise<{ id: string }> }) {
+    const messages = getMessages();
     const { id } = await params;
     const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
     if (!res.ok) {
@@ -49,6 +51,7 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
     const stages = (await getEvolutionStages(pokemon.species.name))?.map((stage) => ({
         ...stage,
         spriteUrl: /^\d+$/.test(stage.routeId) ? getPokemonSpriteUrl(stage.routeId) : null,
+        label: messages.pokemon.evolution.stageLabel(stage.depth),
     }));
 
     async function handleAddToTeam(name: string) {
@@ -88,7 +91,7 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
                     type="submit"
                     className="w-full cursor-pointer rounded-lg bg-red-500 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-red-600 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
                 >
-                    Add to team
+                    {messages.pokemon.addToTeam}
                 </button>
             </form>
             <ul className="flex flex-wrap justify-center gap-2">
@@ -99,7 +102,12 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
                 ))}
             </ul>
         </section>
-        {stages && <EvolutionOverview species={pokemon.species.name} stages={stages} />}
+        {stages && (
+            <EvolutionOverview
+                species={pokemon.species.name}
+                heading={messages.pokemon.evolution.heading}
+                stages={stages}
+            />
+        )}
     </>;
-    
 }
