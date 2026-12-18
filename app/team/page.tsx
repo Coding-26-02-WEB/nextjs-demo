@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import { revalidatePath } from "next/cache";
 import { auth } from "../lib/auth/server";
 import PokemonCard from "@/app/components/PokemonCard";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Mein Pokemon Team",
@@ -25,6 +26,7 @@ async function getTeamPokemon(name: string) {
 export default async function TeamPage() {
 
     const { data: session } = await auth.getSession();
+    if (!session) redirect("/auth/sign-in");
     const userId = session!.user.id;
 
     const members = await getTeam(userId);

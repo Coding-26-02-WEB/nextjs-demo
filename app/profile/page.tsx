@@ -4,6 +4,7 @@ import Image from "next/image";
 import { auth } from "@/app/lib/auth/server";
 import { getTeam } from "@/app/team/teamStore";
 import LogoutButton from "@/app/components/LogoutButton";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
     title: "Profile",
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default async function ProfilePage() {
     const { data: session } = await auth.getSession();
-    // if (!session) redirect("/auth/sign-in");
+    if (!session) redirect("/auth/sign-in");
     const user = session!.user;
 
     const team = await getTeam(user.id);
