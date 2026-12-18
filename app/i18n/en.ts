@@ -44,11 +44,15 @@ export const en = {
     auth: {
         logIn: "Log in",
         logOut: "Log out",
+        logInDescription: "Log in to your Pokémon account.",
         signUp: "Sign up",
+        signUpDescription: "Create a Pokémon account.",
         name: "Name",
         email: "Email",
         password: "Password",
         createAccount: "Create account",
+        creatingAccount: "Creating account…",
+        signUpFailed: "Sign-up failed.",
         noAccount: "No account yet?",
         alreadyHaveAccount: "Already have an account?",
     },
@@ -60,8 +64,14 @@ export const en = {
         random: "Random Pokémon",
         addToTeam: "Add to team",
         notFound: "Pokémon not found",
+        noResults: "No Pokémon found.",
+        filterByType: "Filter by type",
+        typeListLabel: (types: readonly string[]) => `Types: ${types.join(", ")}`,
+        allTypes: "All",
+        backToList: "Back to the Pokémon list",
     },
     types: {
+        listDescription: "Browse the list of Pokémon types.",
         searchPlaceholder: "Search types…",
         loading: "Loading types…",
         loadingDetail: "Loading Pokémon type…",
@@ -94,6 +104,7 @@ export const en = {
         description: "We couldn't complete your request.",
         retry: "Try again",
         pageNotFound: "Page not found",
+        backToHome: "Back to the homepage",
     },
 };
 

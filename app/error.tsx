@@ -2,11 +2,11 @@
 
 import { en } from "@/app/i18n/en";
 
-export default function Error({ error, retry }: { error: Error, retry: () => void }) {
+export default function Error({ retry }: { retry: () => void }) {
     return (
         <div className="flex flex-1 flex-col items-center justify-center gap-2">
             <h2 className="text-3xl font-bold">{en.errors.heading}</h2>
-            <p className="text-lg font-medium">{error.message}</p>
+            <p className="text-lg font-medium">{en.errors.description}</p>
             <button
                 type="button"
                 onClick={() => retry()}

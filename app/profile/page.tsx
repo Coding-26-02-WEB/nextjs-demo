@@ -4,7 +4,7 @@ import Image from "next/image";
 import { auth } from "@/app/lib/auth/server";
 import { getTeam } from "@/app/team/teamStore";
 import LogoutButton from "@/app/components/LogoutButton";
-import { en } from "@/app/i18n/en";
+import { defaultLocale, en } from "@/app/i18n/en";
 
 export const metadata: Metadata = {
     title: en.common.profile,
@@ -44,7 +44,7 @@ export default async function ProfilePage() {
                 <div className="rounded-xl bg-gray-100 p-3">
                     <dt className="text-xs text-gray-500">{en.profile.memberSince}</dt>
                     <dd className="text-sm font-semibold text-gray-900">
-                        {new Date(user.createdAt).toLocaleDateString("en-US", { dateStyle: "medium" })}
+                        {new Date(user.createdAt).toLocaleDateString(defaultLocale, { dateStyle: "medium" })}
                     </dd>
                 </div>
             </dl>

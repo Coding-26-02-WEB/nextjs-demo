@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { auth } from "@/app/lib/auth/server";
 import { redirect } from "next/navigation";
+import { Metadata } from "next";
 import { en } from "@/app/i18n/en";
+
+export const metadata: Metadata = {
+  title: en.auth.logIn,
+  description: en.auth.logInDescription,
+};
 
 export default function SignInPage() {
     async function onSubmit(formData: FormData) {

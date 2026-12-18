@@ -1,13 +1,14 @@
 import { notFound, redirect } from "next/navigation";
-import Link from "next/link";
 import ShinyToggle from "./ShinyToggle";
 import { addToTeam } from "@/app/team/teamStore";
-import { typeBackgroundColors } from "@/app/utils/typeColors";
+import PokemonTypePill from "@/app/components/PokemonTypePill";
 import { auth } from "@/app/lib/auth/server";
+import { revalidatePath } from "next/cache";
 import { en } from "@/app/i18n/en";
 
 type Pokemon = {
     name: string
+    id: number
     types: {
         type: {
             name: string
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     const pokemon: Pokemon = await res.json();
 
     return {
-        title: `#${id} ${pokemon.name}`
+        title: `#${pokemon.id} ${pokemon.name}`,
     }
 }
 
@@ -43,6 +44,7 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
         if (!session) redirect("/auth/sign-in");
         const userId = session.user.id;
         await addToTeam(userId, name);
+        revalidatePath("/team");
     }
 
     return (
@@ -56,7 +58,7 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
                     />
                 )}
             </div>
-            <p className="text-sm text-gray-500">#{id}</p>
+            <p className="text-sm text-gray-500">#{pokemon.id}</p>
             <h3 className="mb-3 text-2xl font-bold capitalize text-gray-900">{pokemon.name}</h3>
             <form action={handleAddToTeam.bind(null, pokemon.name)} className="mb-4">
                 <button
@@ -66,17 +68,10 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
                     {en.pokemon.addToTeam}
                 </button>
             </form>
-            <ul className="flex justify-center gap-2">
+            <ul className="flex flex-wrap justify-center gap-2">
                 {pokemon.types.map(({ type }) => (
-                    <li
-                        key={type.name}
-                    >
-                        <Link
-                            href={`/types/${encodeURIComponent(type.name)}`}
-                            className={`block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white transition hover:brightness-110 ${typeBackgroundColors[type.name] ?? "bg-gray-800"}`}
-                        >
-                            {type.name}
-                        </Link>
+                    <li key={type.name}>
+                        <PokemonTypePill type={type.name} />
                     </li>
                 ))}
             </ul>

@@ -5,7 +5,7 @@ import NavLink from "./components/NavLink";
 import Link from "next/link";
 import "./globals.css";
 import AuthStatus from "./components/AuthStatus";
-import { en } from "@/app/i18n/en";
+import { defaultLocale, en } from "@/app/i18n/en";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang={defaultLocale}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
