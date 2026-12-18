@@ -29,7 +29,11 @@ function makeBolt(origin: Point, end: Point) {
   });
 
   const branches = [];
-  for (let index = branchStart; index < boltSegments - branchStart; index += branchInterval) {
+  for (
+    let index = branchStart;
+    index < boltSegments - branchStart;
+    index += branchInterval
+  ) {
     const start = trunk[index];
     const side = index % 2 === 0 ? 1 : -1;
     const points = [start];
@@ -135,7 +139,13 @@ export function playEvolutionLightning(
         stroke(context!, bolt.trunk.slice(tail, tip + 1), color, alpha, trunkWidths);
         for (const branch of bolt.branches) {
           if (branch.index < tail || branch.index > tip) continue;
-          stroke(context!, branch.points.slice(0, tip - branch.index + 2), color, alpha * 0.7, branchWidths);
+          stroke(
+            context!,
+            branch.points.slice(0, tip - branch.index + 2),
+            color,
+            alpha * 0.7,
+            branchWidths,
+          );
         }
       }
       frame = window.requestAnimationFrame(draw);

@@ -10,9 +10,10 @@ type ChainLink = {
 
 export type EvolutionTarget = { name: string; routeId: string };
 
-export type EvolutionNeighbors = {
-  previous?: EvolutionTarget;
-  next: EvolutionTarget[];
+export type EvolutionStage = EvolutionTarget & {
+  isCurrent: boolean;
+  isLater: boolean;
+  depth: number;
 };
 
 // Für den Link nehme ich die Nummer aus der URL, wenn sie da ist.
@@ -21,26 +22,26 @@ function toTarget(species: SpeciesReference): EvolutionTarget {
   return { name: species.name, routeId: id ?? species.name };
 }
 
-// Ich gehe die Entwicklungszweige durch, bis ich das aktuelle Pokémon finde.
-export function findEvolutionNeighbors(
+// Alle Stufen bleiben in der Liste, auch wenn sich die Entwicklung verzweigt.
+export function listEvolutionStages(
   link: ChainLink,
   species: string,
-  previous?: EvolutionTarget,
-): EvolutionNeighbors | undefined {
-  if (link.species.name === species) {
-    return { previous, next: link.evolves_to.map((child) => toTarget(child.species)) };
-  }
-
-  for (const child of link.evolves_to) {
-    const match = findEvolutionNeighbors(child, species, toTarget(link.species));
-    if (match) return match;
-  }
+  isLater = false,
+  depth = 0,
+): EvolutionStage[] {
+  const isCurrent = link.species.name === species;
+  return [
+    { ...toTarget(link.species), isCurrent, isLater, depth },
+    ...link.evolves_to.flatMap((child) =>
+      listEvolutionStages(child, species, isLater || isCurrent, depth + 1),
+    ),
+  ];
 }
 
 // Erst die Pokémon-Art laden, dann über ihre Ketten-ID die Entwicklungen holen.
-export async function getEvolutionNeighbors(
+export async function getEvolutionStages(
   species: string,
-): Promise<EvolutionNeighbors | undefined> {
+): Promise<EvolutionStage[] | undefined> {
   try {
     const options = { signal: AbortSignal.timeout(requestTimeoutMs) };
     const speciesResponse = await fetch(
@@ -50,14 +51,21 @@ export async function getEvolutionNeighbors(
     if (!speciesResponse.ok) return;
 
     const { evolution_chain } = await speciesResponse.json();
-    const chainId = evolution_chain?.url?.match(/\/evolution-chain\/(\d+)\/?$/)?.[1];
+    const chainId = evolution_chain?.url?.match(
+      /\/evolution-chain\/(\d+)\/?$/,
+    )?.[1];
     if (!chainId) return;
 
-    const chainResponse = await fetch(`${apiBase}/evolution-chain/${chainId}/`, options);
+    const chainResponse = await fetch(
+      `${apiBase}/evolution-chain/${chainId}/`,
+      options,
+    );
     if (!chainResponse.ok) return;
 
     const { chain }: { chain: ChainLink } = await chainResponse.json();
-    return findEvolutionNeighbors(chain, species);
+    const stages = listEvolutionStages(chain, species);
+    if (!stages.some((stage) => stage.isCurrent) || stages.length < 2) return;
+    return stages;
   } catch {
     return undefined;
   }
