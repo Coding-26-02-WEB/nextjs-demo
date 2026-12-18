@@ -2,10 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-
-export function getPokemonSpriteUrl(id: string | number) {
-    return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
-}
+import { getPokemonSpriteUrl } from "@/app/utils/pokemonSpriteUrl";
 
 export function PokeballPlaceholder({ className = "mx-auto h-24 w-24" }: { className?: string }) {
     return (

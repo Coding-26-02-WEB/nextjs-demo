@@ -1,6 +1,6 @@
 import EvolutionOverview from "./EvolutionOverview";
 import { getEvolutionStages } from "./evolution";
-import { getPokemonSpriteUrl } from "@/app/components/PokemonCard";
+import { getPokemonSpriteUrl } from "@/app/utils/pokemonSpriteUrl";
 import { notFound, redirect } from "next/navigation";
 import ShinyToggle from "./ShinyToggle";
 import { addToTeam } from "@/app/team/teamStore";
@@ -57,46 +57,48 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
     }
 
     return (
-        <section
-          data-evolution-card
-          className="relative mx-auto mt-10 w-72 rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-lg">
-          {stages && (
-              <canvas
-                  aria-hidden="true"
-                  data-evolution-bolts
-                  className="pointer-events-none absolute inset-0 z-20 h-full w-full"
-              />
-          )}
-          <div data-evolution-origin className="mb-4 flex justify-center rounded-xl bg-gray-100">
-              {pokemon.sprites.front_default ? (
-                  <ShinyToggle
-                      normal={pokemon.sprites.front_default}
-                      shiny={pokemon.sprites.front_shiny}
-                      name={pokemon.name}
-                  />
-              ) : (
-                  <PokeballPlaceholder className="h-48 w-48" />
+        <>
+            <section
+                data-evolution-card
+                className="relative mx-auto mt-10 w-72 rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-lg"
+            >
+                {stages && (
+                    <canvas
+                        aria-hidden="true"
+                        data-evolution-bolts
+                        className="pointer-events-none absolute inset-0 z-20 h-full w-full"
+                    />
                 )}
-            </div>
-            <p className="text-sm text-gray-500">#{pokemon.id}</p>
-            <h3 className="mb-3 text-2xl font-bold capitalize text-gray-900">{pokemon.name}</h3>
-            <form action={handleAddToTeam.bind(null, pokemon.name)} className="mb-4">
-                <button
-                    type="submit"
-                    className="w-full cursor-pointer rounded-lg bg-red-500 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-red-600 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
-                >
-                    Add to team
-                </button>
-            </form>
-            <ul className="flex flex-wrap justify-center gap-2">
-                {pokemon.types.map(({ type }) => (
-                    <li key={type.name}>
-                        <PokemonTypePill type={type.name} />
-                    </li>
-                ))}
-            </ul>
-        </section>
-        {stages && <EvolutionOverview species={pokemon.species.name} stages={stages} />}
-    </>;
-    
+                <div data-evolution-origin className="mb-4 flex justify-center rounded-xl bg-gray-100">
+                    {pokemon.sprites.front_default ? (
+                        <ShinyToggle
+                            normal={pokemon.sprites.front_default}
+                            shiny={pokemon.sprites.front_shiny}
+                            name={pokemon.name}
+                        />
+                    ) : (
+                        <PokeballPlaceholder className="h-48 w-48" />
+                    )}
+                </div>
+                <p className="text-sm text-gray-500">#{pokemon.id}</p>
+                <h3 className="mb-3 text-2xl font-bold capitalize text-gray-900">{pokemon.name}</h3>
+                <form action={handleAddToTeam.bind(null, pokemon.name)} className="mb-4">
+                    <button
+                        type="submit"
+                        className="w-full cursor-pointer rounded-lg bg-red-500 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-red-600 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
+                    >
+                        Add to team
+                    </button>
+                </form>
+                <ul className="flex flex-wrap justify-center gap-2">
+                    {pokemon.types.map(({ type }) => (
+                        <li key={type.name}>
+                            <PokemonTypePill type={type.name} />
+                        </li>
+                    ))}
+                </ul>
+            </section>
+            {stages && <EvolutionOverview species={pokemon.species.name} stages={stages} />}
+        </>
+    );
 }

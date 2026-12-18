@@ -1,9 +1,7 @@
 import Link from "next/link";
-import PokemonSprite, { getPokemonSpriteUrl } from "./PokemonSprite";
+import PokemonSprite from "./PokemonSprite";
 import PokemonTypeIcon from "./PokemonTypeIcon";
 import { typeBackgroundColors } from "@/app/utils/typeColors";
-
-export { getPokemonSpriteUrl };
 
 export default function PokemonCard({ id, name, types = [] }: {
     id: string | number;
