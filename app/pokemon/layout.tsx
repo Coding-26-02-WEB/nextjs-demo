@@ -2,7 +2,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Liste der Pokemon",
-  description: "Pokemon Listye und Suche",
+  description: "Pokemon Liste und Suche",
 };
 
 export default function PokemonLayout({ children }: LayoutProps<"/">) {

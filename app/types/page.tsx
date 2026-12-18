@@ -2,6 +2,7 @@ import Link from "next/link";
 import Search from "./Search";
 import PokemonTypeIcon from "@/app/components/PokemonTypeIcon";
 import { typeBackgroundColors } from "@/app/utils/typeColors";
+import { Metadata } from "next";
 
 type TypeListResponse = {
     results: {
@@ -9,6 +10,11 @@ type TypeListResponse = {
         url: string
     }[]
 }
+
+export const metadata: Metadata = {
+  title: "Liste der Typen",
+  description: "Typen Liste",
+};
 
 export default async function TypePage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
     const { q } = await searchParams;

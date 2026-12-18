@@ -87,7 +87,9 @@ export async function generateMetadata({
   const { id } = await params;
   const type = await getPokemonType(id);
 
-  return { title: type.name };
+  const title = type.name.charAt(0).toUpperCase() + type.name.slice(1);
+
+  return { title };
 }
 
 async function PokemonTypeContent({
