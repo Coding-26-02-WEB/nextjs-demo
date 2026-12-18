@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { auth } from "@/app/lib/auth/server";
 import { redirect } from "next/navigation";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Registrieren",
+  description: "Fenster zur Registrierung",
+};
 
 export default function SignUpPage() {
     async function onSubmit(formData: FormData) {
