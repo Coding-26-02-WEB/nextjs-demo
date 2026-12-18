@@ -1,7 +1,9 @@
+import { en } from "@/app/i18n/en";
+
 export default function Loading() {
     return (
         <div className="flex flex-1 items-center justify-center">
-            <p className="text-lg font-medium">Lade Team...</p>
+            <p className="text-lg font-medium">{en.team.loading}</p>
         </div>
     )
 }

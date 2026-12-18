@@ -4,9 +4,10 @@ import Image from "next/image";
 import { auth } from "@/app/lib/auth/server";
 import { getTeam } from "@/app/team/teamStore";
 import LogoutButton from "@/app/components/LogoutButton";
+import { en } from "@/app/i18n/en";
 
 export const metadata: Metadata = {
-    title: "Profile",
+    title: en.common.profile,
 };
 
 export default async function ProfilePage() {
@@ -37,11 +38,11 @@ export default async function ProfilePage() {
 
             <dl className="mb-6 grid grid-cols-2 gap-3 text-left">
                 <div className="rounded-xl bg-gray-100 p-3">
-                    <dt className="text-xs text-gray-500">Team size</dt>
+                    <dt className="text-xs text-gray-500">{en.profile.teamSize}</dt>
                     <dd className="text-lg font-semibold text-gray-900">{team.length}</dd>
                 </div>
                 <div className="rounded-xl bg-gray-100 p-3">
-                    <dt className="text-xs text-gray-500">Member since</dt>
+                    <dt className="text-xs text-gray-500">{en.profile.memberSince}</dt>
                     <dd className="text-sm font-semibold text-gray-900">
                         {new Date(user.createdAt).toLocaleDateString("en-US", { dateStyle: "medium" })}
                     </dd>
@@ -52,7 +53,7 @@ export default async function ProfilePage() {
                 href="/team"
                 className="block w-full rounded-lg bg-red-500 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-red-600 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
             >
-                View my team
+                {en.profile.viewTeam}
             </Link>
             <LogoutButton className="mt-3 w-full rounded-lg border border-gray-300 px-4 py-2 font-semibold text-gray-700 transition hover:bg-gray-100 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-400" />
         </section>

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { typeTextColors } from "@/app/utils/typeColors";
 import PokemonCard from "@/app/components/PokemonCard";
+import { en } from "@/app/i18n/en";
 
 type TypeListResponse = {
   results: {
@@ -106,12 +107,12 @@ async function PokemonTypeContent({
         href="/types"
         className="text-sm font-medium text-blue-600 hover:underline"
       >
-        ← All types
+        {en.types.allTypes}
       </Link>
 
       <header className="mb-8 mt-6">
         <p className="text-sm font-semibold uppercase tracking-widest text-gray-500">
-          Pokémon type #{type.id}
+          {en.types.typeLabel(type.id)}
         </p>
         <h1
           className={`mt-2 text-4xl font-bold capitalize ${typeTextColors[type.name] ?? "text-gray-900"}`}
@@ -129,15 +130,15 @@ async function PokemonTypeContent({
         className="mb-8 grid gap-6 rounded-xl border border-gray-200 bg-white p-6 sm:grid-cols-2"
       >
         <h2 id="damage-relations-heading" className="sr-only">
-          Damage relations
+          {en.types.damageRelations}
         </h2>
         {[
           {
-            title: "Strong against",
+            title: en.types.strongAgainst,
             relations: type.damage_relations.double_damage_to,
           },
           {
-            title: "Weak against",
+            title: en.types.weakAgainst,
             relations: type.damage_relations.double_damage_from,
           },
         ].map(({ title, relations }) => (
@@ -157,7 +158,7 @@ async function PokemonTypeContent({
                 ))}
               </ul>
             ) : (
-              <p className="text-sm text-gray-500">None</p>
+              <p className="text-sm text-gray-500">{en.types.noRelations}</p>
             )}
           </div>
         ))}
@@ -173,7 +174,7 @@ async function PokemonTypeContent({
         </ul>
       ) : (
         <p className="rounded-xl bg-gray-50 p-6 text-gray-600">
-          No Pokémon found for this type.
+          {en.types.noPokemon}
         </p>
       )}
     </main>
@@ -189,7 +190,7 @@ export default function PokemonTypePage({
     <Suspense
       fallback={
         <main className="mx-auto min-h-screen max-w-6xl px-6 py-12">
-          <p className="text-gray-500">Loading Pokémon type...</p>
+          <p className="text-gray-500">{en.types.loadingDetail}</p>
         </main>
       }
     >

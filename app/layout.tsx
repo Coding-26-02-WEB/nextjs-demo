@@ -5,6 +5,7 @@ import NavLink from "./components/NavLink";
 import Link from "next/link";
 import "./globals.css";
 import AuthStatus from "./components/AuthStatus";
+import { en } from "@/app/i18n/en";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,8 +18,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pokedex",
-  description: "Ein Pokedex mit Pokemon Details und eigenem Team",
+  title: en.layout.title,
+  description: en.layout.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -32,23 +33,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="mx-auto flex w-full max-w-2xl items-center justify-between px-6 py-4">
             <div className="flex flex-col md:w-full md:justify-between md:flex-row md:items-center md:gap-4">
               <h1 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-                <Link href="/">Pokedex</Link>
+                <Link href="/">{en.layout.title}</Link>
               </h1>
               <nav className="flex items-start md:items-center gap-1 md:gap-2">
                 <NavLink
                   href="/pokemon"
                 >
-                  Pokemon
+                  {en.common.pokemon}
                 </NavLink>
                 <NavLink
                   href="/types"
                 >
-                  Types
+                  {en.common.types}
                 </NavLink>
                 <NavLink
                   href="/team"
                 >
-                  Team
+                  {en.common.team}
                 </NavLink>
 
                 <Suspense fallback={<div className="h-8 w-16" />}>
@@ -63,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="mt-auto border-t border-zinc-200 dark:border-zinc-800">
           <div className="mx-auto flex w-full max-w-2xl flex-col items-center justify-between gap-3 px-6 py-6 text-sm text-zinc-500 sm:flex-row dark:text-zinc-400">
             <p>
-              Data from{" "}
+              {en.layout.dataFrom}{" "}
               <a
                 href="https://pokeapi.co"
                 target="_blank"

@@ -4,6 +4,7 @@ import ShinyToggle from "./ShinyToggle";
 import { addToTeam } from "@/app/team/teamStore";
 import { typeBackgroundColors } from "@/app/utils/typeColors";
 import { auth } from "@/app/lib/auth/server";
+import { en } from "@/app/i18n/en";
 
 type Pokemon = {
     name: string
@@ -62,7 +63,7 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
                     type="submit"
                     className="w-full cursor-pointer rounded-lg bg-red-500 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-red-600 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
                 >
-                    Add to team
+                    {en.pokemon.addToTeam}
                 </button>
             </form>
             <ul className="flex justify-center gap-2">

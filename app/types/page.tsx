@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Search from "./Search";
 import { typeBackgroundColors } from "@/app/utils/typeColors";
+import { en } from "@/app/i18n/en";
 
 type TypeListResponse = {
     results: {
@@ -20,7 +21,7 @@ export default async function TypePage({ searchParams }: { searchParams: Promise
 
     return (
         <div className="p-6 flex flex-col gap-3">
-            <h2 className="mb-4 text-2xl font-bold">Types</h2>
+            <h2 className="mb-4 text-2xl font-bold">{en.common.types}</h2>
             <Search />
             <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
                 {list.map((type) => {

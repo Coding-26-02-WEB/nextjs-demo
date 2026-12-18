@@ -1,8 +1,9 @@
 import { Metadata } from "next";
+import { en } from "@/app/i18n/en";
 
 export const metadata: Metadata = {
-  title: "Liste der Pokemon",
-  description: "Pokemon Listye und Suche",
+  title: en.pokemon.listTitle,
+  description: en.pokemon.listDescription,
 };
 
 export default function PokemonLayout({ children }: LayoutProps<"/">) {
