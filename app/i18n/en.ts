@@ -94,6 +94,8 @@ export const en = {
         loading: "Loading team…",
         empty: "Your team is empty. Add some Pokémon!",
         remove: "Remove",
+        weaknesses: "Weaknesses",
+        weaknessesCount: (count: number, total: number) => `${count} of ${total}`,
     },
     profile: {
         loading: "Loading profile…",

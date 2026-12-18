@@ -1,4 +1,6 @@
 import { getTeam, removeFromTeam } from "./teamStore";
+import { countWeaknesses } from "./weaknesses";
+import PokemonTypePill from "@/app/components/PokemonTypePill";
 import { Metadata } from "next";
 import { revalidatePath } from "next/cache";
 import { auth } from "../lib/auth/server";
@@ -42,6 +44,10 @@ export default async function TeamPage() {
         }))
     );
 
+    const weaknesses = await countWeaknesses(
+        team.map(({ types }) => types ?? [])
+    );
+
     async function handleRemoveFromTeam(id: number) {
         "use server";
         await removeFromTeam(userId, id);
@@ -54,6 +60,22 @@ export default async function TeamPage() {
                 {messages.team.title}{" "}
                 <span className="text-base font-normal text-gray-500">({team.length})</span>
             </h2>
+
+            {weaknesses.length > 0 && (
+                <section className="mb-6 rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
+                    <h3 className="mb-3 text-lg font-semibold">{messages.team.weaknesses}</h3>
+                    <ul className="flex flex-wrap gap-2">
+                        {weaknesses.map(({ type, count }) => (
+                            <li key={type} className="flex items-center gap-2">
+                                <PokemonTypePill type={type} />
+                                <span className="text-sm text-gray-500 dark:text-gray-400">
+                                    {messages.team.weaknessesCount(count, team.length)}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
 
             {team.length === 0 ? (
                 <p className="rounded-lg border border-dashed border-gray-300 p-6 text-center text-gray-500">
