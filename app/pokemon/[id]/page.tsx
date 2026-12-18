@@ -7,6 +7,7 @@ import { auth } from "@/app/lib/auth/server";
 
 type Pokemon = {
     name: string
+    id: number
     types: {
         type: {
             name: string
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     const pokemon: Pokemon = await res.json();
 
     return {
-        title: `#${id} ${pokemon.name}`
+        title: `#${pokemon.id} ${pokemon.name}`,
     }
 }
 
@@ -55,7 +56,7 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
                     />
                 )}
             </div>
-            <p className="text-sm text-gray-500">#{id}</p>
+            <p className="text-sm text-gray-500">#{pokemon.id}</p>
             <h3 className="mb-3 text-2xl font-bold capitalize text-gray-900">{pokemon.name}</h3>
             <form action={handleAddToTeam.bind(null, pokemon.name)} className="mb-4">
                 <button
