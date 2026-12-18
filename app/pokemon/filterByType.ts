@@ -15,11 +15,11 @@ type TypeResponse = {
 }
 
 // Typen, die keines der ersten 150 Pokémon hat → im Filter ausblenden.
-const HIDDEN_TYPES = ["stellar", "shadow", "unknown"];
+const HIDDEN_TYPES = ["unknown"];
 
 // Namen aller Typen für die Chips (ohne die ausgeblendeten).
 export async function getTypeNames(): Promise<string[]> {
-    const res = await fetch("https://pokeapi.co/api/v2/type?limit=100");
+    const res = await fetch("https://pokeapi.co/api/v2/type");
     const { results }: ListResponse = await res.json();
     return results.map(t => t.name).filter(name => !HIDDEN_TYPES.includes(name));
 }
@@ -28,7 +28,9 @@ export async function getTypeNames(): Promise<string[]> {
 // Unbekannter Typ → leeres Set → keine Treffer.
 async function getPokemonNamesOfType(type: string): Promise<Set<string>> {
     const res = await fetch(`https://pokeapi.co/api/v2/type/${encodeURIComponent(type)}`);
-    if (!res.ok) return new Set();
+    if (!res.ok) {
+        throw new Error(`Pokémon-Typ "${type}" konnte nicht geladen werden (${res.status} ${res.statusText})`);
+    }
     const data: TypeResponse = await res.json();
     return new Set(data.pokemon.map(({ pokemon }) => pokemon.name));
 }
