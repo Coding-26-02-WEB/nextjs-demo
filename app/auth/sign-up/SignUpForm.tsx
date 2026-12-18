@@ -9,7 +9,16 @@ const initialState: SignUpState = {};
 
 type SignUpMessages = Pick<
     MessageCatalog["auth"],
-    "signUp" | "name" | "email" | "password" | "creatingAccount" | "createAccount" | "alreadyHaveAccount" | "logIn" | "validation"
+    | "signUp"
+    | "name"
+    | "email"
+    | "password"
+    | "signUpPasswordPlaceholder"
+    | "creatingAccount"
+    | "createAccount"
+    | "alreadyHaveAccount"
+    | "logIn"
+    | "validation"
 >;
 
 export function SignUpForm({ messages }: { messages: SignUpMessages }) {
@@ -81,7 +90,7 @@ export function SignUpForm({ messages }: { messages: SignUpMessages }) {
                     name="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••"
+                    placeholder={messages.signUpPasswordPlaceholder}
                     required
                     className="rounded-lg border border-gray-300 px-3 py-2 font-normal text-gray-900 placeholder:text-gray-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/30"
                 />

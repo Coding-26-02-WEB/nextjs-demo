@@ -21,6 +21,7 @@ export default function SignUpPage() {
                 name: auth.name,
                 email: auth.email,
                 password: auth.password,
+                signUpPasswordPlaceholder: auth.signUpPasswordPlaceholder,
                 creatingAccount: auth.creatingAccount,
                 createAccount: auth.createAccount,
                 alreadyHaveAccount: auth.alreadyHaveAccount,

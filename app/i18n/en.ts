@@ -41,6 +41,7 @@ export const en = {
         name: "Name",
         email: "Email",
         password: "Password",
+        signUpPasswordPlaceholder: "At least 8 characters",
         createAccount: "Create account",
         creatingAccount: "Creating account…",
         signUpFailed: "Sign-up failed.",
