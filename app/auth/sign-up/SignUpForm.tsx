@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import Link from "next/link";
 import { signUpAction, type SignUpState } from "./actions";
 
@@ -8,6 +8,16 @@ const initialState: SignUpState = {};
 
 export function SignUpForm() {
     const [state, formAction, isPending] = useActionState(signUpAction, initialState);
+
+    const [name, setName] = useState(state.name ?? "");
+    const [email, setEmail] = useState(state.email ?? "");
+    const [password, setPassword] = useState("");
+
+    const isNameValid = name.trim().length > 0;
+    const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+    const isPasswordValid = password.length >= 8;
+
+    const isFormValid = isNameValid && isEmailValid && isPasswordValid;
 
     return (
         <form
@@ -27,33 +37,58 @@ export function SignUpForm() {
                 <input
                     type="text"
                     name="name"
-                    defaultValue={state.name ?? ""}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                     placeholder="Ash Ketchum"
+                    required
                     className="rounded-lg border border-gray-300 px-3 py-2 font-normal text-gray-900 placeholder:text-gray-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/30"
                 />
+                {name.length > 0 && !isNameValid && (
+                    <span className="text-xs font-normal text-red-600">
+                        Please enter your name.
+                    </span>
+                )}
             </label>
+
             <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">
                 E-Mail
                 <input
                     type="email"
                     name="email"
-                    defaultValue={state.email ?? ""}
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     placeholder="ash@pallet.town"
+                    required
                     className="rounded-lg border border-gray-300 px-3 py-2 font-normal text-gray-900 placeholder:text-gray-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/30"
                 />
+                {email.length > 0 && !isEmailValid && (
+                    <span className="text-xs font-normal text-red-600">
+                        Please enter a valid email address.
+                    </span>
+                )}
             </label>
+
             <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">
                 Password
                 <input
                     type="password"
                     name="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
+                    required
                     className="rounded-lg border border-gray-300 px-3 py-2 font-normal text-gray-900 placeholder:text-gray-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/30"
                 />
+                {password.length > 0 && !isPasswordValid && (
+                    <span className="text-xs font-normal text-red-600">
+                        Password must be at least 8 characters long.
+                    </span>
+                )}
             </label>
+
             <button
                 type="submit"
-                disabled={isPending}
+                disabled={isPending || !isFormValid}
                 className="mt-2 w-full cursor-pointer rounded-lg bg-red-500 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-red-600 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 disabled:cursor-not-allowed disabled:opacity-60"
             >
                 {isPending ? "Creating account..." : "Create account"}
