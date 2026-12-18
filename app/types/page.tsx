@@ -3,6 +3,7 @@ import Search from "./Search";
 import PokemonTypeIcon from "@/app/components/PokemonTypeIcon";
 import { typeBackgroundColors } from "@/app/utils/typeColors";
 import { Metadata } from "next";
+import { getMessages } from "@/app/i18n";
 
 type TypeListResponse = {
     results: {
@@ -11,12 +12,17 @@ type TypeListResponse = {
     }[]
 }
 
-export const metadata: Metadata = {
-  title: "Liste der Typen",
-  description: "Typen Liste",
-};
+export function generateMetadata(): Metadata {
+    const messages = getMessages();
+
+    return {
+        title: messages.common.types,
+        description: messages.types.listDescription,
+    };
+}
 
 export default async function TypePage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+    const messages = getMessages();
     const { q } = await searchParams;
     const res = await fetch("https://pokeapi.co/api/v2/type");
     const { results }: TypeListResponse = await res.json();
@@ -27,8 +33,8 @@ export default async function TypePage({ searchParams }: { searchParams: Promise
 
     return (
         <div className="p-6 flex flex-col gap-3">
-            <h2 className="mb-4 text-2xl font-bold">Types</h2>
-            <Search />
+            <h2 className="mb-4 text-2xl font-bold">{messages.common.types}</h2>
+            <Search placeholder={messages.types.searchPlaceholder} />
             <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
                 {list.map((type) => {
                     const id = type.url.split("/").filter(Boolean).pop();
