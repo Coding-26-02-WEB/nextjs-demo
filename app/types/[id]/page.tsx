@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { typeTextColors } from "@/app/utils/typeColors";
 import PokemonCard from "@/app/components/PokemonCard";
+import PokemonTypePill from "@/app/components/PokemonTypePill";
+import { getTypesByPokemon } from "@/app/lib/pokemonTypes";
 
 type TypeListResponse = {
   results: {
@@ -85,7 +87,9 @@ export async function generateMetadata({
   const { id } = await params;
   const type = await getPokemonType(id);
 
-  return { title: type.name };
+  const title = type.name.charAt(0).toUpperCase() + type.name.slice(1);
+
+  return { title };
 }
 
 async function PokemonTypeContent({
@@ -99,6 +103,9 @@ async function PokemonTypeContent({
     .map(({ pokemon: entry }) => ({ ...entry, id: getPokemonId(entry.url) }))
     .filter((entry) => entry.id)
     .sort((a, b) => Number(a.id) - Number(b.id));
+  const typesByPokemon = pokemon.length
+    ? await getTypesByPokemon().catch(() => undefined)
+    : undefined;
 
   return (
     <main className="mx-auto min-h-screen max-w-6xl px-6 py-12">
@@ -147,12 +154,7 @@ async function PokemonTypeContent({
               <ul className="flex flex-wrap gap-2">
                 {relations.map((relation) => (
                   <li key={relation.name}>
-                    <Link
-                      href={`/types/${encodeURIComponent(relation.name)}`}
-                      className={`rounded-full bg-gray-100 px-3 py-1 text-sm font-medium capitalize hover:bg-gray-200 ${typeTextColors[relation.name] ?? "text-gray-900"}`}
-                    >
-                      {relation.name}
-                    </Link>
+                    <PokemonTypePill type={relation.name} variant="subtle" />
                   </li>
                 ))}
               </ul>
@@ -167,7 +169,11 @@ async function PokemonTypeContent({
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {pokemon.map((entry) => (
             <li key={entry.id}>
-              <PokemonCard id={entry.id!} name={entry.name} />
+              <PokemonCard
+                id={entry.id!}
+                name={entry.name}
+                types={typesByPokemon?.get(entry.name) ?? [type.name]}
+              />
             </li>
           ))}
         </ul>
