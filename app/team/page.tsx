@@ -3,12 +3,16 @@ import { Metadata } from "next";
 import { revalidatePath } from "next/cache";
 import { auth } from "../lib/auth/server";
 import PokemonCard from "@/app/components/PokemonCard";
-import { en } from "@/app/i18n/en";
+import { getMessages } from "@/app/i18n";
 
-export const metadata: Metadata = {
-  title: en.team.title,
-  description: en.team.description,
-};
+export function generateMetadata(): Metadata {
+    const messages = getMessages();
+
+    return {
+        title: messages.team.title,
+        description: messages.team.description,
+    };
+}
 
 async function getTeamPokemon(name: string) {
     const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(name)}`);
@@ -24,6 +28,7 @@ async function getTeamPokemon(name: string) {
 }
 
 export default async function TeamPage() {
+    const messages = getMessages();
 
     const { data: session } = await auth.getSession();
     const userId = session!.user.id;
@@ -46,13 +51,13 @@ export default async function TeamPage() {
     return (
         <div className="p-6">
             <h2 className="mb-4 text-2xl font-bold">
-                {en.team.title}{" "}
+                {messages.team.title}{" "}
                 <span className="text-base font-normal text-gray-500">({team.length})</span>
             </h2>
 
             {team.length === 0 ? (
                 <p className="rounded-lg border border-dashed border-gray-300 p-6 text-center text-gray-500">
-                    {en.team.empty}
+                    {messages.team.empty}
                 </p>
             ) : (
                 <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
@@ -64,7 +69,7 @@ export default async function TeamPage() {
                                     type="submit"
                                     className="w-full cursor-pointer rounded-lg bg-red-500 px-3 py-1 text-sm font-semibold text-white shadow-sm transition hover:bg-red-600 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
                                 >
-                                    {en.team.remove}
+                                    {messages.team.remove}
                                 </button>
                             </form>
                         </li>

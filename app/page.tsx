@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PokemonCard from "./components/PokemonCard";
 import PokemonTypePill from "./components/PokemonTypePill";
-import { en } from "@/app/i18n/en";
+import { getMessages } from "@/app/i18n";
 
 const featuredPokemon = [
   { id: 1, name: "bulbasaur" },
@@ -16,45 +16,46 @@ const types = [
   "fighting", "poison", "ground", "flying"
 ];
 
-const features = [
-  {
-    href: "/pokemon",
-    ...en.home.features.pokemon,
-  },
-  {
-    href: "/types",
-    ...en.home.features.types,
-  },
-  {
-    href: "/team",
-    ...en.home.features.team,
-  },
-];
-
 export default function Home() {
+  const messages = getMessages();
+  const features = [
+    {
+      href: "/pokemon",
+      ...messages.home.features.pokemon,
+    },
+    {
+      href: "/types",
+      ...messages.home.features.types,
+    },
+    {
+      href: "/team",
+      ...messages.home.features.team,
+    },
+  ];
+
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-col gap-16 px-6 py-12">
       <section className="flex flex-col-reverse items-center gap-8 sm:flex-row sm:justify-between">
         <div className="text-center sm:text-left">
-          <p className="text-sm font-semibold uppercase tracking-widest text-red-500">{en.layout.title}</p>
+          <p className="text-sm font-semibold uppercase tracking-widest text-red-500">{messages.layout.title}</p>
           <h2 className="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl dark:text-zinc-50">
-            {en.home.tagline}
+            {messages.home.tagline}
           </h2>
           <p className="mt-4 max-w-md text-gray-600 dark:text-zinc-400">
-            {en.home.introduction}
+            {messages.home.introduction}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3 sm:justify-start">
             <Link
               href="/pokemon"
               className="rounded-lg bg-red-500 px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-red-600 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
             >
-              {en.home.features.pokemon.title}
+              {messages.home.features.pokemon.title}
             </Link>
             <Link
               href="/team"
               className="rounded-lg border border-gray-300 px-5 py-2.5 font-semibold text-gray-700 transition hover:bg-gray-100 active:scale-95 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
             >
-              {en.team.title}
+              {messages.team.title}
             </Link>
           </div>
         </div>
@@ -71,9 +72,9 @@ export default function Home() {
 
       <section>
         <div className="mb-4 flex items-baseline justify-between">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-zinc-50">{en.home.featuredPokemon}</h2>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-zinc-50">{messages.home.featuredPokemon}</h2>
           <Link href="/pokemon" className="text-sm font-semibold text-red-500 hover:underline">
-            {en.common.seeAll}
+            {messages.common.seeAll}
           </Link>
         </div>
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -87,9 +88,9 @@ export default function Home() {
 
       <section>
         <div className="mb-4 flex items-baseline justify-between">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-zinc-50">{en.common.types}</h2>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-zinc-50">{messages.common.types}</h2>
           <Link href="/types" className="text-sm font-semibold text-red-500 hover:underline">
-            {en.common.seeAll}
+            {messages.common.seeAll}
           </Link>
         </div>
         <ul className="flex flex-wrap gap-2">

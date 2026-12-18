@@ -3,11 +3,16 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { signUpAction, type SignUpState } from "./actions";
-import { en } from "@/app/i18n/en";
+import type { MessageCatalog } from "@/app/i18n";
 
 const initialState: SignUpState = {};
 
-export function SignUpForm() {
+type SignUpMessages = Pick<
+    MessageCatalog["auth"],
+    "signUp" | "name" | "email" | "password" | "creatingAccount" | "createAccount" | "alreadyHaveAccount" | "logIn"
+>;
+
+export function SignUpForm({ messages }: { messages: SignUpMessages }) {
     const [state, formAction, isPending] = useActionState(signUpAction, initialState);
 
     return (
@@ -15,7 +20,7 @@ export function SignUpForm() {
             action={formAction}
             className="mx-auto mt-10 flex w-80 flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-lg"
         >
-            <h2 className="text-center text-2xl font-bold text-gray-900">{en.auth.signUp}</h2>
+            <h2 className="text-center text-2xl font-bold text-gray-900">{messages.signUp}</h2>
 
             {state.error && (
                 <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
@@ -24,7 +29,7 @@ export function SignUpForm() {
             )}
 
             <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">
-                {en.auth.name}
+                {messages.name}
                 <input
                     type="text"
                     name="name"
@@ -34,7 +39,7 @@ export function SignUpForm() {
                 />
             </label>
             <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">
-                {en.auth.email}
+                {messages.email}
                 <input
                     type="email"
                     name="email"
@@ -44,7 +49,7 @@ export function SignUpForm() {
                 />
             </label>
             <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">
-                {en.auth.password}
+                {messages.password}
                 <input
                     type="password"
                     name="password"
@@ -57,12 +62,12 @@ export function SignUpForm() {
                 disabled={isPending}
                 className="mt-2 w-full cursor-pointer rounded-lg bg-red-500 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-red-600 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 disabled:cursor-not-allowed disabled:opacity-60"
             >
-                {isPending ? en.auth.creatingAccount : en.auth.createAccount}
+                {isPending ? messages.creatingAccount : messages.createAccount}
             </button>
             <p className="text-center text-sm text-gray-500">
-                {en.auth.alreadyHaveAccount}{" "}
+                {messages.alreadyHaveAccount}{" "}
                 <Link href="/auth/sign-in" className="font-semibold text-red-500 hover:underline">
-                    {en.auth.logIn}
+                    {messages.logIn}
                 </Link>
             </p>
         </form>

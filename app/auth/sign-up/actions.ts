@@ -2,7 +2,7 @@
 
 import { auth } from "@/app/lib/auth/server";
 import { redirect } from "next/navigation";
-import { en } from "@/app/i18n/en";
+import { getMessages } from "@/app/i18n";
 
 export type SignUpState = {
     error?: string;
@@ -25,10 +25,11 @@ export async function signUpAction(
     });
 
     if (error) {
+        const messages = getMessages();
         console.error(error);
         // Statt throw new Error geben wir den Zustand zurück:
         return {
-            error: error.message ?? en.auth.signUpFailed,
+            error: error.message ?? messages.auth.signUpFailed,
             name,
             email,
         };

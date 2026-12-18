@@ -6,7 +6,7 @@ import { typeTextColors } from "@/app/utils/typeColors";
 import PokemonCard from "@/app/components/PokemonCard";
 import PokemonTypePill from "@/app/components/PokemonTypePill";
 import { getTypesByPokemon } from "@/app/lib/pokemonTypes";
-import { en } from "@/app/i18n/en";
+import { getMessages } from "@/app/i18n";
 
 type TypeListResponse = {
   results: {
@@ -98,6 +98,7 @@ async function PokemonTypeContent({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const messages = getMessages();
   const { id } = await params;
   const type = await getPokemonType(id);
   const pokemon = type.pokemon
@@ -114,12 +115,12 @@ async function PokemonTypeContent({
         href="/types"
         className="text-sm font-medium text-blue-600 hover:underline"
       >
-        {en.types.allTypes}
+        {messages.types.allTypes}
       </Link>
 
       <header className="mb-8 mt-6">
         <p className="text-sm font-semibold uppercase tracking-widest text-gray-500">
-          {en.types.typeLabel(type.id)}
+          {messages.types.typeLabel(type.id)}
         </p>
         <h1
           className={`mt-2 text-4xl font-bold capitalize ${typeTextColors[type.name] ?? "text-gray-900"}`}
@@ -127,7 +128,7 @@ async function PokemonTypeContent({
           {type.name}
         </h1>
         <p className={`mt-2 ${typeTextColors[type.name] ?? "text-gray-900"}`}>
-          {en.types.pokemonCount(pokemon.length)}
+          {messages.types.pokemonCount(pokemon.length)}
         </p>
       </header>
 
@@ -136,15 +137,15 @@ async function PokemonTypeContent({
         className="mb-8 grid gap-6 rounded-xl border border-gray-200 bg-white p-6 sm:grid-cols-2"
       >
         <h2 id="damage-relations-heading" className="sr-only">
-          {en.types.damageRelations}
+          {messages.types.damageRelations}
         </h2>
         {[
           {
-            title: en.types.strongAgainst,
+            title: messages.types.strongAgainst,
             relations: type.damage_relations.double_damage_to,
           },
           {
-            title: en.types.weakAgainst,
+            title: messages.types.weakAgainst,
             relations: type.damage_relations.double_damage_from,
           },
         ].map(({ title, relations }) => (
@@ -159,7 +160,7 @@ async function PokemonTypeContent({
                 ))}
               </ul>
             ) : (
-              <p className="text-sm text-gray-500">{en.types.noRelations}</p>
+              <p className="text-sm text-gray-500">{messages.types.noRelations}</p>
             )}
           </div>
         ))}
@@ -179,7 +180,7 @@ async function PokemonTypeContent({
         </ul>
       ) : (
         <p className="rounded-xl bg-gray-50 p-6 text-gray-600">
-          {en.types.noPokemon}
+          {messages.types.noPokemon}
         </p>
       )}
     </main>
@@ -191,11 +192,12 @@ export default function PokemonTypePage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const messages = getMessages();
   return (
     <Suspense
       fallback={
         <main className="mx-auto min-h-screen max-w-6xl px-6 py-12">
-          <p className="text-gray-500">{en.types.loadingDetail}</p>
+          <p className="text-gray-500">{messages.types.loadingDetail}</p>
         </main>
       }
     >

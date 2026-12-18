@@ -1,6 +1,6 @@
 import Link from "next/link";
 import PokemonTypePill from "@/app/components/PokemonTypePill";
-import { en } from "@/app/i18n/en";
+import { getMessages } from "@/app/i18n";
 import { getTypeNames } from "./filterByType";
 
 type Props = {
@@ -24,10 +24,11 @@ const inactiveFilterStyle = "opacity-50 hover:opacity-100";
 
 // Async Server Component: lädt die Typen selbst.
 export default async function TypeFilter({ activeType, q }: Props) {
+  const messages = getMessages();
   const types = await getTypeNames();
 
   return (
-    <nav aria-label={en.pokemon.filterByType}>
+    <nav aria-label={messages.pokemon.filterByType}>
       <ul className="flex flex-wrap gap-2">
         <li>
           <Link
@@ -35,7 +36,7 @@ export default async function TypeFilter({ activeType, q }: Props) {
             aria-current={!activeType ? "page" : undefined}
             className={`inline-flex items-center rounded-full bg-zinc-700 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white transition ${!activeType ? activeFilterStyle : inactiveFilterStyle}`}
           >
-            {en.pokemon.allTypes}
+            {messages.pokemon.allTypes}
           </Link>
         </li>
         {types.map((type) => {

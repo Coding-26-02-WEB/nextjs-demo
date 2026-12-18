@@ -2,14 +2,19 @@ import Link from "next/link";
 import { auth } from "@/app/lib/auth/server";
 import { redirect } from "next/navigation";
 import { Metadata } from "next";
-import { en } from "@/app/i18n/en";
+import { getMessages } from "@/app/i18n";
 
-export const metadata: Metadata = {
-  title: en.auth.logIn,
-  description: en.auth.logInDescription,
-};
+export function generateMetadata(): Metadata {
+    const messages = getMessages();
+
+    return {
+        title: messages.auth.logIn,
+        description: messages.auth.logInDescription,
+    };
+}
 
 export default function SignInPage() {
+    const messages = getMessages();
     async function onSubmit(formData: FormData) {
         "use server";
         const { error } = await auth.signIn.email({
@@ -29,9 +34,9 @@ export default function SignInPage() {
             action={onSubmit}
             className="mx-auto mt-10 flex w-80 flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-lg"
         >
-            <h2 className="text-center text-2xl font-bold text-gray-900">{en.auth.logIn}</h2>
+            <h2 className="text-center text-2xl font-bold text-gray-900">{messages.auth.logIn}</h2>
             <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">
-                {en.auth.email}
+                {messages.auth.email}
                 <input
                     type="email"
                     name="email"
@@ -41,7 +46,7 @@ export default function SignInPage() {
                 />
             </label>
             <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">
-                {en.auth.password}
+                {messages.auth.password}
                 <input
                     type="password"
                     name="password"
@@ -54,12 +59,12 @@ export default function SignInPage() {
                 type="submit"
                 className="mt-2 w-full cursor-pointer rounded-lg bg-red-500 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-red-600 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
             >
-                {en.auth.logIn}
+                {messages.auth.logIn}
             </button>
             <p className="text-center text-sm text-gray-500">
-                {en.auth.noAccount}{" "}
+                {messages.auth.noAccount}{" "}
                 <Link href="/auth/sign-up" className="font-semibold text-red-500 hover:underline">
-                    {en.auth.signUp}
+                    {messages.auth.signUp}
                 </Link>
             </p>
         </form>

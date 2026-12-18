@@ -1,9 +1,10 @@
-import { en } from "@/app/i18n/en";
+import { getMessages } from "@/app/i18n";
 
 export default function Loading() {
+    const messages = getMessages();
     return (
         <div className="flex flex-1 items-center justify-center">
-            <p className="text-lg font-medium">{en.team.loading}</p>
+            <p className="text-lg font-medium">{messages.team.loading}</p>
         </div>
     )
 }

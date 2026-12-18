@@ -4,7 +4,7 @@ import { addToTeam } from "@/app/team/teamStore";
 import PokemonTypePill from "@/app/components/PokemonTypePill";
 import { auth } from "@/app/lib/auth/server";
 import { revalidatePath } from "next/cache";
-import { en } from "@/app/i18n/en";
+import { getMessages } from "@/app/i18n";
 
 type Pokemon = {
     name: string
@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 }
 
 export default async function PokemonDetailPage({ params }: { params: Promise<{ id: string }> }) {
+    const messages = getMessages();
     const { id } = await params;
     const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
     if (!res.ok) {
@@ -65,7 +66,7 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
                     type="submit"
                     className="w-full cursor-pointer rounded-lg bg-red-500 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-red-600 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
                 >
-                    {en.pokemon.addToTeam}
+                    {messages.pokemon.addToTeam}
                 </button>
             </form>
             <ul className="flex flex-wrap justify-center gap-2">

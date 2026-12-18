@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PokemonTypeIcon from "./PokemonTypeIcon";
 import { typeBackgroundColors } from "@/app/utils/typeColors";
-import { en } from "@/app/i18n/en";
+import { getMessages } from "@/app/i18n";
 
 export function getPokemonSpriteUrl(id: string | number) {
     return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
@@ -13,6 +13,7 @@ export default function PokemonCard({ id, name, types = [] }: {
     name: string;
     types?: readonly string[];
 }) {
+    const messages = getMessages();
     const hasTypes = types.length > 0;
 
     return (
@@ -33,7 +34,7 @@ export default function PokemonCard({ id, name, types = [] }: {
                 </h3>
                 {hasTypes && (
                     <div className="absolute top-2 left-2 flex gap-1">
-                        <span className="sr-only">{en.pokemon.typeListLabel(types)}</span>
+                        <span className="sr-only">{messages.pokemon.typeListLabel(types)}</span>
                         {types.map((type) => (
                             <span
                                 key={type}
