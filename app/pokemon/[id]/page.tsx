@@ -27,6 +27,11 @@ type Pokemon = {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
     const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
+    if (!res.ok) {
+        return {
+            title: getMessages().pokemon.notFound,
+        }
+    }
     const pokemon: Pokemon = await res.json();
 
     return {
