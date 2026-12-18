@@ -22,6 +22,7 @@ export default function PokemonTypePill({
     return (
         <Link
             href={href}
+            data-pokemon-type={type}
             aria-current={ariaCurrent}
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 transition ${appearance} ${className}`}
         >
