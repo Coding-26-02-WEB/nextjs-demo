@@ -1,5 +1,14 @@
+// set the default locale for the application
 export const defaultLocale = "en-US";
-
+// define the textlines
+// copy the lines from the default locale and translate them to the target language
+// the keys must be the same as in the default locale
+// Fomat:
+// scope: {
+//   key: "translated text",
+//   ...
+// },
+// ...
 export const en = {
     common: {
         pokemon: "Pokémon",
