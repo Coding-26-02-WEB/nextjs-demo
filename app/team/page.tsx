@@ -9,10 +9,18 @@ export const metadata: Metadata = {
   description: "Pokemon Liste und Suche",
 };
 
-async function getPokemonId(name: string): Promise<number> {
+async function getTeamPokemon(name: string) {
     const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(name)}`);
-    const pokemon: { id: number } = await res.json();
-    return pokemon.id;
+    const pokemon: {
+        id: number;
+        types?: { slot: number; type: { name: string } }[];
+    } = await res.json();
+
+    return {
+        name,
+        id: pokemon.id,
+        types: pokemon.types?.sort((a, b) => a.slot - b.slot).map(({ type }) => type.name),
+    };
 }
 
 export default async function TeamPage() {
@@ -21,9 +29,7 @@ export default async function TeamPage() {
     const userId = session!.user.id;
 
     const names = await getTeam(userId);
-    const team = await Promise.all(
-        names.map(async name => ({ name, id: await getPokemonId(name) }))
-    );
+    const team = await Promise.all(names.map(getTeamPokemon));
 
     async function handleRemoveFromTeam(name: string) {
         "use server";
@@ -43,13 +49,13 @@ export default async function TeamPage() {
                 </p>
             ) : (
                 <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-                    {team.map(({ name, id }, index) => (
+                    {team.map(({ name, id, types }, index) => (
                         <li
                             // the same Pokémon can be added twice, so the name alone isn't unique
                             key={`${name}-${index}`}
                             className="flex flex-col gap-2"
                         >
-                            <PokemonCard id={id} name={name} />
+                            <PokemonCard id={id} name={name} types={types} />
                             <form action={handleRemoveFromTeam.bind(null, name)}>
                                 <button
                                     type="submit"
