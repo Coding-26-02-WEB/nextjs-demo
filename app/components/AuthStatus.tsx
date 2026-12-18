@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { auth } from "../lib/auth/server";
 import LogoutButton from "./LogoutButton";
+import { connection } from "next/server";
 
 export default async function AuthStatus() {
+    await connection();
     const { data: session } = await auth.getSession()
 
     if (!session) return (
