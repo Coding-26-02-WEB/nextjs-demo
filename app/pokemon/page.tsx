@@ -29,7 +29,10 @@ export default async function PokemonPage({ searchParams }: { searchParams: Prom
     return (
         <div className="p-6 flex flex-col gap-3">
             <h2 className="mb-4 text-2xl font-bold">{messages.common.pokemon}</h2>
-            <Search placeholder={messages.pokemon.searchPlaceholder} />
+            <Search
+                label={messages.pokemon.searchLabel}
+                placeholder={messages.pokemon.searchPlaceholder}
+            />
             <TypeFilter activeType={type} q={q} />
             <RandomButton label={messages.pokemon.random} />
             <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">

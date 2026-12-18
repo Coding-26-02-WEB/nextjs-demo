@@ -25,6 +25,7 @@ export default function SignUpPage() {
                 createAccount: auth.createAccount,
                 alreadyHaveAccount: auth.alreadyHaveAccount,
                 logIn: auth.logIn,
+                validation: auth.validation,
             }}
         />
     )

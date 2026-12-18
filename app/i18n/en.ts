@@ -32,8 +32,10 @@ export const en = {
     },
     auth: {
         logIn: "Log in",
+        loggingIn: "Logging in…",
         logOut: "Log out",
         logInDescription: "Log in to your Pokémon account.",
+        invalidCredentials: "Incorrect email or password.",
         signUp: "Sign up",
         signUpDescription: "Create a Pokémon account.",
         name: "Name",
@@ -44,10 +46,16 @@ export const en = {
         signUpFailed: "Sign-up failed.",
         noAccount: "No account yet?",
         alreadyHaveAccount: "Already have an account?",
+        validation: {
+            nameRequired: "Please enter your name.",
+            invalidEmail: "Please enter a valid email address.",
+            passwordTooShort: "Password must be at least 8 characters long.",
+        },
     },
     pokemon: {
         listTitle: "Pokémon list",
         listDescription: "Browse and search the first 150 Pokémon.",
+        searchLabel: "Search Pokémon",
         searchPlaceholder: "Search Pokémon…",
         loading: "Loading Pokémon…",
         random: "Random Pokémon",
