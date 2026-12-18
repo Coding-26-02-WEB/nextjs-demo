@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Search from "./Search";
+import PokemonTypeIcon from "@/app/components/PokemonTypeIcon";
 import { typeBackgroundColors } from "@/app/utils/typeColors";
 
 type TypeListResponse = {
@@ -33,7 +34,10 @@ export default async function TypePage({ searchParams }: { searchParams: Promise
                                 className={`block h-full rounded-xl p-4 text-center font-semibold capitalize text-white shadow-sm transition hover:-translate-y-1 hover:shadow-md hover:brightness-110 ${typeBackgroundColors[type.name] ?? "bg-gray-800"}`}
                             >
                                 <span className="block text-sm font-normal text-white/80">#{id}</span>
-                                {type.name}
+                                <span className="mt-1 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+                                    <PokemonTypeIcon type={type.name} size={20} />
+                                    <span>{type.name}</span>
+                                </span>
                             </Link>
                         </li>
                     );
