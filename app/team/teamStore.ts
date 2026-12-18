@@ -11,7 +11,7 @@ export async function getTeam(userId: string): Promise<TeamMember[]> {
     const rows = await sql`SELECT id, name FROM team WHERE user_id = ${userId} ORDER BY id`;
     return rows.map(row => ({
         id: Number(row.id),
-        name: row.name as string,
+        name: String(row.name),
     }));
 }
 
