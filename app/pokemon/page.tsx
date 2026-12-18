@@ -24,7 +24,12 @@ export default async function PokemonPage({ searchParams }: { searchParams: Prom
             <Search />
             <RandomButton />
             <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-                {list.map((pokemon) => {
+                {list.length === 0 ? (
+                    <p className="col-span-full rounded-lg border border-dashed border-gray-300 p-6 text-center text-gray-500">
+                        No Pokémon found.
+                    </p>
+                ) : (
+                    list.map((pokemon) => {
                     const id = pokemon.url.split("/").filter(Boolean).pop();
 
                     return (
@@ -32,7 +37,7 @@ export default async function PokemonPage({ searchParams }: { searchParams: Prom
                             <PokemonCard id={id!} name={pokemon.name} />
                         </li>
                     );
-                })}
+                }))}
             </ul>
         </div>
     )
