@@ -66,6 +66,10 @@ export const en = {
         typeListLabel: (types: readonly string[]) => `Types: ${types.join(", ")}`,
         allTypes: "All",
         backToList: "Back to the Pokémon list",
+        evolution: {
+            heading: "Evolution",
+            stageLabel: (depth: number) => depth === 0 ? "Base form" : `Stage ${depth}`,
+        },
     },
     types: {
         listDescription: "Browse the list of Pokémon types.",
