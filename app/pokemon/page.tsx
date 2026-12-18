@@ -1,6 +1,9 @@
 import PokemonCard from "@/app/components/PokemonCard";
+import { getTypesByPokemon } from "@/app/lib/pokemonTypes";
 import RandomButton from "./RandomButton";
 import Search from "./Search";
+import TypeFilter from "./TypeFilter";
+import { filterByType } from "./filterByType";
 
 type PokemonListResponse = {
     results: {
@@ -9,12 +12,15 @@ type PokemonListResponse = {
     }[]
 }
 
-export default async function PokemonPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
-    const { q } = await searchParams;
-    const res = await fetch("https://pokeapi.co/api/v2/pokemon?limit=150");
+export default async function PokemonPage({ searchParams }: { searchParams: Promise<{ q?: string, type?: string }> }) {
+    const { q, type } = await searchParams;
+    const [res, typesByPokemon] = await Promise.all([
+        fetch("https://pokeapi.co/api/v2/pokemon?limit=150"),
+        getTypesByPokemon().catch(() => undefined),
+    ]);
     const { results }: PokemonListResponse = await res.json();
 
-    const list = results.filter(pokemon => 
+    const list = (await filterByType(results, type)).filter(pokemon =>
         pokemon.name.toLowerCase().includes((q?.toLowerCase() ?? ""))
     )
 
@@ -22,6 +28,7 @@ export default async function PokemonPage({ searchParams }: { searchParams: Prom
         <div className="p-6 flex flex-col gap-3">
             <h2 className="mb-4 text-2xl font-bold">Pokemon</h2>
             <Search />
+            <TypeFilter activeType={type} q={q} />
             <RandomButton />
             <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
                 {list.length === 0 ? (
@@ -34,7 +41,7 @@ export default async function PokemonPage({ searchParams }: { searchParams: Prom
 
                     return (
                         <li key={id}>
-                            <PokemonCard id={id!} name={pokemon.name} />
+                            <PokemonCard id={id!} name={pokemon.name} types={typesByPokemon?.get(pokemon.name)} />
                         </li>
                     );
                 }))}

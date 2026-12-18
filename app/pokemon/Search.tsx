@@ -34,7 +34,6 @@ export default function Search() {
       if (query) params.set("q", query);
       else params.delete("q");
 
-      params.delete("page");
       lastSentURL.current = query;
       router.replace(`/pokemon${params.size ? `?${params}` : ""}`, {
         scroll: false,
