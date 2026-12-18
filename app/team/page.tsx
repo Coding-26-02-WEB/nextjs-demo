@@ -1,4 +1,6 @@
 import { getTeam, removeFromTeam } from "./teamStore";
+import { countWeaknesses } from "./weaknesses";
+import { typeBackgroundColors } from "@/app/utils/typeColors";
 import { Metadata } from "next";
 import { revalidatePath } from "next/cache";
 import { auth } from "../lib/auth/server";
@@ -36,6 +38,10 @@ export default async function TeamPage() {
         }))
     );
 
+    const weaknesses = await countWeaknesses(
+        team.map(({ types }) => types ?? [])
+    );
+
     async function handleRemoveFromTeam(id: number) {
         "use server";
         await removeFromTeam(userId, id);
@@ -47,6 +53,22 @@ export default async function TeamPage() {
             <h2 className="mb-4 text-2xl font-bold">
                 My Team <span className="text-base font-normal text-gray-500">({team.length})</span>
             </h2>
+
+            {weaknesses.length > 0 && (
+                <section className="mb-6 rounded-lg border border-gray-200 p-4">
+                    <h3 className="mb-3 text-lg font-semibold">Weaknesses</h3>
+                    <ul className="flex flex-wrap gap-2">
+                        {weaknesses.map(({ type, count }) => (
+                            <li key={type} className="flex items-center gap-2 rounded-full border border-gray-200 px-3 py-1">
+                                <span className={`rounded-full px-2 py-0.5 text-xs font-semibold text-white ${typeBackgroundColors[type] ?? typeBackgroundColors.unknown}`}>
+                                    {type.charAt(0).toUpperCase() + type.slice(1)}
+                                </span>
+                                <span className="text-sm text-gray-600">{count} of {team.length}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
 
             {team.length === 0 ? (
                 <p className="rounded-lg border border-dashed border-gray-300 p-6 text-center text-gray-500">
