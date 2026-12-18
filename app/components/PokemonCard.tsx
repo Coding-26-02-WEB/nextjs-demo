@@ -24,6 +24,7 @@ export default function PokemonCard({ id, name, types = [] }: {
                     alt={name}
                     width={96}
                     height={96}
+                    unoptimized
                     className="mx-auto h-24 w-24 object-contain [image-rendering:pixelated]"
                 />
                 <p className="text-xs text-gray-500">
