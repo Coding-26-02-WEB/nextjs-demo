@@ -5,6 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import ShinyToggle from "./ShinyToggle";
 import { addToTeam } from "@/app/team/teamStore";
 import PokemonTypePill from "@/app/components/PokemonTypePill";
+import { PokeballPlaceholder } from "@/app/components/PokemonSprite";
 import { auth } from "@/app/lib/auth/server";
 import { revalidatePath } from "next/cache";
 
@@ -18,8 +19,8 @@ type Pokemon = {
     }[]
     species: { name: string }
     sprites: {
-        front_default: string
-        front_shiny: string
+        front_default: string | null
+        front_shiny: string | null
     }
 }
 
@@ -55,25 +56,26 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
         revalidatePath("/team");
     }
 
-    return <>
+    return (
         <section
-            data-evolution-card
-            className="relative mx-auto mt-10 w-72 rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-lg"
-        >
-            {stages && (
-                <canvas
-                    aria-hidden="true"
-                    data-evolution-bolts
-                    className="pointer-events-none absolute inset-0 z-20 h-full w-full"
-                />
-            )}
-            <div data-evolution-origin className="mb-4 flex justify-center rounded-xl bg-gray-100">
-                {pokemon.sprites.front_default && (
-                    <ShinyToggle
-                        normal={pokemon.sprites.front_default}
-                        shiny={pokemon.sprites.front_shiny}
-                        name={pokemon.name}
-                    />
+          data-evolution-card
+          className="relative mx-auto mt-10 w-72 rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-lg">
+          {stages && (
+              <canvas
+                  aria-hidden="true"
+                  data-evolution-bolts
+                  className="pointer-events-none absolute inset-0 z-20 h-full w-full"
+              />
+          )}
+          <div data-evolution-origin className="mb-4 flex justify-center rounded-xl bg-gray-100">
+              {pokemon.sprites.front_default ? (
+                  <ShinyToggle
+                      normal={pokemon.sprites.front_default}
+                      shiny={pokemon.sprites.front_shiny}
+                      name={pokemon.name}
+                  />
+              ) : (
+                  <PokeballPlaceholder className="h-48 w-48" />
                 )}
             </div>
             <p className="text-sm text-gray-500">#{pokemon.id}</p>
