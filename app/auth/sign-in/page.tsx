@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { auth } from "@/app/lib/auth/server";
 import { redirect } from "next/navigation";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Einloggen",
+  description: "Fenster zum Einloggen",
+};
 
 export default function SignInPage() {
     async function onSubmit(formData: FormData) {
