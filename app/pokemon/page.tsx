@@ -1,4 +1,5 @@
 import PokemonCard from "@/app/components/PokemonCard";
+import { getTypesByPokemon } from "@/app/lib/pokemonTypes";
 import RandomButton from "./RandomButton";
 import Search from "./Search";
 import TypeFilter from "./TypeFilter";
@@ -13,7 +14,10 @@ type PokemonListResponse = {
 
 export default async function PokemonPage({ searchParams }: { searchParams: Promise<{ q?: string, type?: string }> }) {
     const { q, type } = await searchParams;
-    const res = await fetch("https://pokeapi.co/api/v2/pokemon?limit=150");
+    const [res, typesByPokemon] = await Promise.all([
+        fetch("https://pokeapi.co/api/v2/pokemon?limit=150"),
+        getTypesByPokemon().catch(() => undefined),
+    ]);
     const { results }: PokemonListResponse = await res.json();
 
     const list = (await filterByType(results, type)).filter(pokemon =>
@@ -27,15 +31,20 @@ export default async function PokemonPage({ searchParams }: { searchParams: Prom
             <TypeFilter activeType={type} q={q} />
             <RandomButton />
             <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-                {list.map((pokemon) => {
+                {list.length === 0 ? (
+                    <p className="col-span-full rounded-lg border border-dashed border-gray-300 p-6 text-center text-gray-500">
+                        No Pokémon found.
+                    </p>
+                ) : (
+                    list.map((pokemon) => {
                     const id = pokemon.url.split("/").filter(Boolean).pop();
 
                     return (
                         <li key={id}>
-                            <PokemonCard id={id!} name={pokemon.name} />
+                            <PokemonCard id={id!} name={pokemon.name} types={typesByPokemon?.get(pokemon.name)} />
                         </li>
                     );
-                })}
+                }))}
             </ul>
         </div>
     )

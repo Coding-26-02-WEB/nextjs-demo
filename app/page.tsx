@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import PokemonCard from "./components/PokemonCard";
-import { typeBackgroundColors } from "./utils/typeColors";
+import PokemonTypePill from "./components/PokemonTypePill";
 
 const featuredPokemon = [
   { id: 1, name: "bulbasaur" },
@@ -97,12 +97,7 @@ export default function Home() {
         <ul className="flex flex-wrap gap-2">
           {types.map((type) => (
             <li key={type}>
-              <Link
-                href={`/types/${type}`}
-                className={`block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white transition hover:brightness-110 ${typeBackgroundColors[type]}`}
-              >
-                {type}
-              </Link>
+              <PokemonTypePill type={type} />
             </li>
           ))}
         </ul>
