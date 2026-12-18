@@ -31,13 +31,10 @@ export default async function TypePage({ searchParams }: { searchParams: Promise
                         <li key={id}>
                             <Link
                                 href={`/types/${id}`}
-                                className={`block h-full rounded-xl p-4 text-center font-semibold capitalize text-white shadow-sm transition hover:-translate-y-1 hover:shadow-md hover:brightness-110 ${typeBackgroundColors[type.name] ?? "bg-gray-800"}`}
+                                className={`flex h-full flex-col items-center justify-center gap-2 rounded-xl p-4 text-center font-semibold capitalize text-white shadow-sm transition hover:-translate-y-1 hover:shadow-md hover:brightness-110 ${typeBackgroundColors[type.name] ?? "bg-gray-800"}`}
                             >
-                                <span className="block text-sm font-normal text-white/80">#{id}</span>
-                                <span className="mt-1 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-                                    <PokemonTypeIcon type={type.name} size={20} />
-                                    <span>{type.name}</span>
-                                </span>
+                                <PokemonTypeIcon type={type.name} size={28} />
+                                <span>{type.name}</span>
                             </Link>
                         </li>
                     );
