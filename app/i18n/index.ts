@@ -1,16 +1,18 @@
 import "server-only";
 
+import { de } from "./de";
 import { en } from "./en";
+import { localeByLanguage, type Locale } from "./locales";
 
+export type { Locale } from "./locales";
 export type MessageCatalog = typeof en;
 
 const catalogs = {
-    "en-US": en,
-} satisfies Record<string, MessageCatalog>;
+    [localeByLanguage.en]: en,
+    [localeByLanguage.de]: de,
+} satisfies Record<Locale, MessageCatalog>;
 
-export type Locale = keyof typeof catalogs;
-
-export const defaultLocale: Locale = "en-US";
+export const defaultLocale: Locale = localeByLanguage.en;
 
 export function getMessages(locale: Locale = defaultLocale): MessageCatalog {
     return catalogs[locale];

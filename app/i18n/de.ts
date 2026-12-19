@@ -1,0 +1,113 @@
+import type { MessageCatalog } from "./index";
+
+export const de = {
+    common: {
+        pokemon: "Pokémon",
+        types: "Typen",
+        team: "Team",
+        profile: "Profil",
+        seeAll: "Alle anzeigen →",
+    },
+    layout: {
+        title: "Pokédex",
+        description: "Entdecke Pokémon, lerne ihre Typen kennen und stelle dein eigenes Team zusammen.",
+        dataFrom: "Daten von",
+    },
+    home: {
+        tagline: "Entdecke sie alle.",
+        introduction: "Entdecke Pokémon, lerne ihre Typen kennen und stelle dein eigenes Team zusammen.",
+        featuredPokemon: "Ausgewählte Pokémon",
+        features: {
+            pokemon: {
+                title: "Pokémon entdecken",
+                description: "Durchsuche die ersten 150 Pokémon und öffne ihre Detailseiten, um auch ihre schillernden Sprites zu sehen.",
+            },
+            types: {
+                title: "Typen entdecken",
+                description: "Erfahre, gegen welche Typen ein Typ stark oder schwach ist und welche Pokémon zu ihm gehören.",
+            },
+            team: {
+                title: "Team zusammenstellen",
+                description: "Melde dich an, um deine Lieblings-Pokémon im Team zu speichern.",
+            },
+        },
+    },
+    auth: {
+        logIn: "Anmelden",
+        loggingIn: "Anmeldung läuft…",
+        logOut: "Abmelden",
+        logInDescription: "Melde dich mit deinem Pokémon-Konto an.",
+        invalidCredentials: "E-Mail-Adresse oder Passwort ist falsch.",
+        signUp: "Registrieren",
+        signUpDescription: "Erstelle ein Pokémon-Konto.",
+        name: "Name",
+        email: "E-Mail-Adresse",
+        password: "Passwort",
+        signUpPasswordPlaceholder: "Mindestens 8 Zeichen",
+        createAccount: "Konto erstellen",
+        creatingAccount: "Konto wird erstellt…",
+        signUpFailed: "Die Registrierung ist fehlgeschlagen.",
+        noAccount: "Noch kein Konto?",
+        alreadyHaveAccount: "Schon ein Konto?",
+        validation: {
+            nameRequired: "Gib bitte deinen Namen ein.",
+            invalidEmail: "Gib bitte eine gültige E-Mail-Adresse ein.",
+            passwordTooShort: "Das Passwort muss mindestens 8 Zeichen lang sein.",
+        },
+    },
+    pokemon: {
+        listTitle: "Pokémon-Liste",
+        listDescription: "Durchsuche die ersten 150 Pokémon.",
+        searchLabel: "Pokémon suchen",
+        searchPlaceholder: "Pokémon suchen…",
+        loading: "Pokémon werden geladen…",
+        random: "Zufälliges Pokémon",
+        addToTeam: "Zu deinem Team hinzufügen",
+        notFound: "Pokémon nicht gefunden",
+        noResults: "Keine Pokémon gefunden.",
+        filterByType: "Nach Typ filtern",
+        typeListLabel: (types: readonly string[]) => `Typen: ${types.join(", ")}`,
+        allTypes: "Alle",
+        backToList: "Zurück zur Pokémon-Liste",
+        evolution: {
+            heading: "Entwicklung",
+            stageLabel: (depth: number) => depth === 0 ? "Grundform" : `Stufe ${depth}`,
+        },
+    },
+    types: {
+        listDescription: "Entdecke die verschiedenen Pokémon-Typen.",
+        searchPlaceholder: "Typen suchen…",
+        loading: "Typen werden geladen…",
+        loadingDetail: "Pokémon-Typ wird geladen…",
+        allTypes: "← Alle Typen",
+        typeLabel: (id: number) => `Pokémon-Typ #${id}`,
+        pokemonCount: (count: number) => count === 1
+            ? "1 Pokémon gehört zu diesem Typ."
+            : `${count} Pokémon gehören zu diesem Typ.`,
+        damageRelations: "Typenstärken und -schwächen",
+        strongAgainst: "Stark gegen",
+        weakAgainst: "Schwach gegen",
+        noRelations: "Keine",
+        noPokemon: "Für diesen Typ wurden keine Pokémon gefunden.",
+    },
+    team: {
+        title: "Mein Team",
+        description: "Sieh dir dein Pokémon-Team an und verwalte es.",
+        loading: "Team wird geladen…",
+        empty: "Dein Team ist leer. Füge Pokémon hinzu!",
+        remove: "Entfernen",
+    },
+    profile: {
+        loading: "Profil wird geladen…",
+        teamSize: "Teamgröße",
+        memberSince: "Mitglied seit",
+        viewTeam: "Mein Team ansehen",
+    },
+    errors: {
+        heading: "Ein Fehler ist aufgetreten",
+        description: "Deine Anfrage konnte nicht abgeschlossen werden.",
+        retry: "Erneut versuchen",
+        pageNotFound: "Seite nicht gefunden",
+        backToHome: "Zurück zur Startseite",
+    },
+} satisfies MessageCatalog;
