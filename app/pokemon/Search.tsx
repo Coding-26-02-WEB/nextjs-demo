@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { withSearchParams } from "@/app/lib/routes";
 
 export default function Search({ label, placeholder }: { label: string; placeholder: string }) {
   const router = useRouter();
@@ -36,7 +37,7 @@ export default function Search({ label, placeholder }: { label: string; placehol
       else params.delete("q");
 
       lastSentURL.current = query;
-      router.replace(`${pathname}${params.size ? `?${params}` : ""}`, {
+      router.replace(withSearchParams(pathname, params), {
         scroll: false,
       });
     }, 400);

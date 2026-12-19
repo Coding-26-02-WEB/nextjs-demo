@@ -3,6 +3,7 @@ import Link from "next/link";
 import PokemonCard from "./components/PokemonCard";
 import PokemonTypePill from "./components/PokemonTypePill";
 import { getMessages } from "@/app/i18n";
+import { routes } from "@/app/lib/routes";
 
 const featuredPokemon = [
   { id: 1, name: "bulbasaur" },
@@ -20,15 +21,15 @@ export default function Home() {
   const messages = getMessages();
   const features = [
     {
-      href: "/pokemon",
+      href: routes.pokemon,
       ...messages.home.features.pokemon,
     },
     {
-      href: "/types",
+      href: routes.types,
       ...messages.home.features.types,
     },
     {
-      href: "/team",
+      href: routes.team,
       ...messages.home.features.team,
     },
   ];
@@ -46,13 +47,13 @@ export default function Home() {
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3 sm:justify-start">
             <Link
-              href="/pokemon"
+              href={routes.pokemon}
               className="rounded-lg bg-red-500 px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-red-600 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
             >
               {messages.home.features.pokemon.title}
             </Link>
             <Link
-              href="/team"
+              href={routes.team}
               className="rounded-lg border border-gray-300 px-5 py-2.5 font-semibold text-gray-700 transition hover:bg-gray-100 active:scale-95 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
             >
               {messages.team.title}
@@ -73,7 +74,7 @@ export default function Home() {
       <section>
         <div className="mb-4 flex items-baseline justify-between">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-zinc-50">{messages.home.featuredPokemon}</h2>
-          <Link href="/pokemon" className="text-sm font-semibold text-red-500 hover:underline">
+          <Link href={routes.pokemon} className="text-sm font-semibold text-red-500 hover:underline">
             {messages.common.seeAll}
           </Link>
         </div>
@@ -89,7 +90,7 @@ export default function Home() {
       <section>
         <div className="mb-4 flex items-baseline justify-between">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-zinc-50">{messages.common.types}</h2>
-          <Link href="/types" className="text-sm font-semibold text-red-500 hover:underline">
+          <Link href={routes.types} className="text-sm font-semibold text-red-500 hover:underline">
             {messages.common.seeAll}
           </Link>
         </div>

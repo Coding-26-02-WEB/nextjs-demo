@@ -7,6 +7,7 @@ import PokemonCard from "@/app/components/PokemonCard";
 import PokemonTypePill from "@/app/components/PokemonTypePill";
 import { getTypesByPokemon } from "@/app/lib/pokemonTypes";
 import { getMessages } from "@/app/i18n";
+import { routes } from "@/app/lib/routes";
 
 type TypeListResponse = {
   results: {
@@ -112,7 +113,7 @@ async function PokemonTypeContent({
   return (
     <main className="mx-auto min-h-screen max-w-6xl px-6 py-12">
       <Link
-        href="/types"
+        href={routes.types}
         className="text-sm font-medium text-blue-600 hover:underline"
       >
         {messages.types.allTypes}

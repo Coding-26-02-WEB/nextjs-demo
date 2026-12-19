@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import Link from "next/link";
 import { signInAction, type SignInState } from "./actions";
 import type { MessageCatalog } from "@/app/i18n";
+import { routes } from "@/app/lib/routes";
 
 const initialState: SignInState = {
     error: null,
@@ -61,7 +62,7 @@ export function SignInForm({ messages }: { messages: SignInMessages }) {
             </button>
             <p className="text-center text-sm text-gray-500">
                 {messages.noAccount}{" "}
-                <Link href="/auth/sign-up" className="font-semibold text-red-500 hover:underline">
+                <Link href={routes.signUp} className="font-semibold text-red-500 hover:underline">
                     {messages.signUp}
                 </Link>
             </p>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PokemonTypePill from "@/app/components/PokemonTypePill";
 import { getMessages } from "@/app/i18n";
+import { routes, withSearchParams } from "@/app/lib/routes";
 import { getTypeNames } from "./filterByType";
 
 type Props = {
@@ -15,8 +16,7 @@ function buildHref(type: string | undefined, q: string | undefined) {
   if (type) params.set("type", type);
   if (q) params.set("q", q);
 
-  const query = params.toString();
-  return query ? `/pokemon?${query}` : "/pokemon";
+  return withSearchParams(routes.pokemon, params);
 }
 
 const activeFilterStyle = "ring-2 ring-white";

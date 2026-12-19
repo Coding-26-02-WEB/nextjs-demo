@@ -4,6 +4,7 @@ import LogoutButton from "./LogoutButton";
 import NavLink from "./NavLink";
 import { connection } from "next/server";
 import { getMessages } from "@/app/i18n";
+import { routes } from "@/app/lib/routes";
 
 export default async function AuthStatus() {
     const messages = getMessages();
@@ -12,7 +13,7 @@ export default async function AuthStatus() {
 
     if (!session) return (
         <Link
-            href="/auth/sign-in"
+            href={routes.signIn}
             className="rounded-lg bg-red-500 px-3 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
         >
             {messages.auth.logIn}
@@ -21,7 +22,7 @@ export default async function AuthStatus() {
     return (
         <div className="flex items-center gap-3">
             <NavLink
-                href="/profile"
+                href={routes.profile}
             >
                 <span className="sm:hidden">{messages.common.profile}</span>
                 <span className="hidden sm:inline">{session.user.email}</span>

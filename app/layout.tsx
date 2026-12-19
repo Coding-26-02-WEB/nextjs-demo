@@ -7,6 +7,7 @@ import "./globals.css";
 import AuthStatus from "./components/AuthStatus";
 import { defaultLocale, getMessages } from "@/app/i18n";
 import ErrorMessagesProvider from "@/app/i18n/ErrorMessagesProvider";
+import { routes } from "@/app/lib/routes";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -40,21 +41,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="mx-auto flex w-full max-w-2xl items-center justify-between px-6 py-4">
             <div className="flex flex-col md:w-full md:justify-between md:flex-row md:items-center md:gap-4">
               <h1 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-                <Link href="/">{messages.layout.title}</Link>
+                <Link href={routes.home}>{messages.layout.title}</Link>
               </h1>
               <nav className="flex items-start md:items-center gap-1 md:gap-2">
                 <NavLink
-                  href="/pokemon"
+                  href={routes.pokemon}
                 >
                   {messages.common.pokemon}
                 </NavLink>
                 <NavLink
-                  href="/types"
+                  href={routes.types}
                 >
                   {messages.common.types}
                 </NavLink>
                 <NavLink
-                  href="/team"
+                  href={routes.team}
                 >
                   {messages.common.team}
                 </NavLink>

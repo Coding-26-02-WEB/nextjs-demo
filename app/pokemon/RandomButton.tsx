@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { routes } from "@/app/lib/routes";
 
 export default function RandomButton({ label }: { label: string }) {
 
@@ -8,7 +9,7 @@ export default function RandomButton({ label }: { label: string }) {
 
     function goToRandom() {
         const id = Math.floor(Math.random() * 151) + 1;
-        router.push(`/pokemon/${id}`)
+        router.push(routes.pokemonDetail(id));
     }
 
     return (

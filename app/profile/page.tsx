@@ -5,6 +5,7 @@ import { auth } from "@/app/lib/auth/server";
 import { getTeam } from "@/app/team/teamStore";
 import LogoutButton from "@/app/components/LogoutButton";
 import { defaultLocale, getMessages } from "@/app/i18n";
+import { routes } from "@/app/lib/routes";
 
 export function generateMetadata(): Metadata {
     const messages = getMessages();
@@ -55,7 +56,7 @@ export default async function ProfilePage() {
             </dl>
 
             <Link
-                href="/team"
+                href={routes.team}
                 className="block w-full rounded-lg bg-red-500 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-red-600 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
             >
                 {messages.profile.viewTeam}

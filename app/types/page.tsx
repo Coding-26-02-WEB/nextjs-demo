@@ -4,6 +4,7 @@ import PokemonTypeIcon from "@/app/components/PokemonTypeIcon";
 import { typeBackgroundColors } from "@/app/utils/typeColors";
 import { Metadata } from "next";
 import { getMessages } from "@/app/i18n";
+import { routes } from "@/app/lib/routes";
 
 type TypeListResponse = {
     results: {
@@ -37,12 +38,12 @@ export default async function TypePage({ searchParams }: { searchParams: Promise
             <Search placeholder={messages.types.searchPlaceholder} />
             <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
                 {list.map((type) => {
-                    const id = type.url.split("/").filter(Boolean).pop();
+                    const id = type.url.split("/").filter(Boolean).pop() ?? type.name;
 
                     return (
                         <li key={id}>
                             <Link
-                                href={`/types/${id}`}
+                                href={routes.typeDetail(id)}
                                 className={`flex h-full flex-col items-center justify-center gap-2 rounded-xl p-4 text-center font-semibold capitalize text-white shadow-sm transition hover:-translate-y-1 hover:shadow-md hover:brightness-110 ${typeBackgroundColors[type.name] ?? "bg-gray-800"}`}
                             >
                                 <PokemonTypeIcon type={type.name} size={28} />

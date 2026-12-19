@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { routes } from "@/app/lib/routes";
 import type { EvolutionStage } from "./evolution";
 import { playEvolutionLightning } from "./evolutionLightning";
 
@@ -105,7 +106,7 @@ export default function EvolutionOverview({ species, heading, stages }: Evolutio
                                     </div>
                                 ) : (
                                     <Link
-                                        href={`/pokemon/${encodeURIComponent(stage.routeId)}`}
+                                        href={routes.pokemonDetail(stage.routeId)}
                                         className={`${tile} border-gray-200 bg-white hover:border-red-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500`}
                                         onNavigate={stage.isLater ? () => rememberEvolution(stage.name) : undefined}
                                     >

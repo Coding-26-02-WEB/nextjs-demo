@@ -1,11 +1,12 @@
 import Link from "next/link";
 import PokemonTypeIcon from "./PokemonTypeIcon";
 import { typeBackgroundColors, typeTextColors } from "@/app/utils/typeColors";
+import { routes } from "@/app/lib/routes";
 
 export default function PokemonTypePill({
     type,
     variant = "filled",
-    href = `/types/${encodeURIComponent(type)}`,
+    href = routes.typeDetail(type),
     className = "",
     "aria-current": ariaCurrent,
 }: {
