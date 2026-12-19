@@ -10,6 +10,7 @@ export const en = {
         title: "Pokédex",
         description: "Browse Pokémon, learn about their types, and build your own team.",
         dataFrom: "Data from",
+        switchLanguage: (language: string) => `Change language (${language})`,
     },
     home: {
         tagline: "Gotta look them all up.",

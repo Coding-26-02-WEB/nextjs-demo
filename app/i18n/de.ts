@@ -12,6 +12,7 @@ export const de = {
         title: "Pokédex",
         description: "Entdecke Pokémon, lerne ihre Typen kennen und stelle dein eigenes Team zusammen.",
         dataFrom: "Daten von",
+        switchLanguage: (language: string) => `Sprache wechseln (${language})`,
     },
     home: {
         tagline: "Entdecke sie alle.",
