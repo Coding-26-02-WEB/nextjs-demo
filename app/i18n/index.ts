@@ -15,5 +15,7 @@ const catalogs = {
 export const defaultLocale: Locale = localeByLanguage.en;
 
 export function getMessages(locale: Locale = defaultLocale): MessageCatalog {
-    return catalogs[locale];
+    return typeof locale === "string" && Object.hasOwn(catalogs, locale)
+        ? catalogs[locale]
+        : catalogs[defaultLocale];
 }

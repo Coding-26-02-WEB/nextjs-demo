@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { getMessages } from "@/app/i18n";
+import { defaultLocale, getMessages } from "@/app/i18n";
 import { SignInForm } from "./SignInForm";
+import { signInAction } from "./actions";
 
 export function generateMetadata(): Metadata {
     const messages = getMessages();
@@ -12,10 +13,12 @@ export function generateMetadata(): Metadata {
 }
 
 export default function SignInPage() {
-    const { auth } = getMessages();
+    const locale = defaultLocale;
+    const { auth } = getMessages(locale);
 
     return (
         <SignInForm
+            action={signInAction.bind(null, locale)}
             messages={{
                 logIn: auth.logIn,
                 loggingIn: auth.loggingIn,

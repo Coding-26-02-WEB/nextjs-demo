@@ -29,6 +29,7 @@ export default async function AuthStatus() {
             </NavLink>
             <LogoutButton
                 label={messages.auth.logOut}
+                redirectTo={routes.home}
                 className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-medium text-zinc-700 transition hover:bg-zinc-100 active:scale-95 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
             />
         </div>

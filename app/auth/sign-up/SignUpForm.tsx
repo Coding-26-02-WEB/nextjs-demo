@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import Link from "next/link";
-import { signUpAction, type SignUpState } from "./actions";
+import type { SignUpState } from "./actions";
 import type { MessageCatalog } from "@/app/i18n";
 import { routes } from "@/app/lib/routes";
 
@@ -22,8 +22,11 @@ type SignUpMessages = Pick<
     | "validation"
 >;
 
-export function SignUpForm({ messages }: { messages: SignUpMessages }) {
-    const [state, formAction, isPending] = useActionState(signUpAction, initialState);
+export function SignUpForm({ action, messages }: {
+    action: (state: SignUpState, formData: FormData) => Promise<SignUpState>;
+    messages: SignUpMessages;
+}) {
+    const [state, formAction, isPending] = useActionState(action, initialState);
 
     const [name, setName] = useState(state.name ?? "");
     const [email, setEmail] = useState(state.email ?? "");

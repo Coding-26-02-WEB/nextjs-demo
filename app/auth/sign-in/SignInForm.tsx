@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import Link from "next/link";
-import { signInAction, type SignInState } from "./actions";
+import type { SignInState } from "./actions";
 import type { MessageCatalog } from "@/app/i18n";
 import { routes } from "@/app/lib/routes";
 
@@ -16,8 +16,11 @@ type SignInMessages = Pick<
     "logIn" | "loggingIn" | "email" | "password" | "noAccount" | "signUp"
 >;
 
-export function SignInForm({ messages }: { messages: SignInMessages }) {
-    const [state, formAction, isPending] = useActionState(signInAction, initialState);
+export function SignInForm({ action, messages }: {
+    action: (state: SignInState, formData: FormData) => Promise<SignInState>;
+    messages: SignInMessages;
+}) {
+    const [state, formAction, isPending] = useActionState(action, initialState);
 
     return (
         <form

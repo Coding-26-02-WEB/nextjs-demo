@@ -2,7 +2,8 @@
 
 import { auth } from "@/app/lib/auth/server";
 import { redirect } from "next/navigation";
-import { getMessages } from "@/app/i18n";
+import { getMessages, type Locale } from "@/app/i18n";
+import { routes } from "@/app/lib/routes";
 
 export type SignUpState = {
     error?: string;
@@ -11,6 +12,7 @@ export type SignUpState = {
 };
 
 export async function signUpAction(
+    locale: Locale,
     _prevState: SignUpState,
     formData: FormData
 ): Promise<SignUpState> {
@@ -25,7 +27,7 @@ export async function signUpAction(
     });
 
     if (error) {
-        const messages = getMessages();
+        const messages = getMessages(locale);
         console.error(error);
         // Statt throw new Error geben wir den Zustand zurück:
         return {
@@ -35,5 +37,5 @@ export async function signUpAction(
         };
     }
 
-    redirect("/");
+    redirect(routes.home);
 }

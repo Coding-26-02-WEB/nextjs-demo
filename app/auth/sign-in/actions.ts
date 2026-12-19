@@ -1,7 +1,8 @@
 "use server";
 
 import { auth } from "@/app/lib/auth/server";
-import { getMessages } from "@/app/i18n";
+import { getMessages, type Locale } from "@/app/i18n";
+import { routes } from "@/app/lib/routes";
 import { redirect } from "next/navigation";
 
 export type SignInState = {
@@ -10,6 +11,7 @@ export type SignInState = {
 };
 
 export async function signInAction(
+  locale: Locale,
   _prevState: SignInState,
   formData: FormData
 ): Promise<SignInState> {
@@ -23,10 +25,10 @@ export async function signInAction(
 
   if (error) {
     return {
-      error: error.message || getMessages().auth.invalidCredentials,
+      error: error.message || getMessages(locale).auth.invalidCredentials,
       email,
     };
   }
 
-  redirect("/");
+  redirect(routes.home);
 }

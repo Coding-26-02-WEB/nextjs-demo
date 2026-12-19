@@ -63,6 +63,7 @@ export default async function ProfilePage() {
             </Link>
             <LogoutButton
                 label={messages.auth.logOut}
+                redirectTo={routes.home}
                 className="mt-3 w-full rounded-lg border border-gray-300 px-4 py-2 font-semibold text-gray-700 transition hover:bg-gray-100 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-400"
             />
         </section>
