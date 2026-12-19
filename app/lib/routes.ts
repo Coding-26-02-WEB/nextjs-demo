@@ -1,6 +1,4 @@
-import type { localeByLanguage } from "@/app/i18n/locales";
-
-type Language = keyof typeof localeByLanguage;
+import type { Language } from "@/app/i18n/locales";
 
 export function getRoutes(language?: Language) {
     const prefix = language ? `/${language}` : "";
