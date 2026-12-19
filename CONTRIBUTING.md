@@ -10,6 +10,8 @@ Beschreibe im Pull Request kurz die Änderung und wie du sie geprüft hast. Verl
 
 Die UI ist auf Englisch unter `/en` und auf Deutsch unter `/de` erreichbar. Bestehende Links ohne Sprachpräfix leiten auf die Standardsprache Englisch weiter. Der Sprachumschalter im Header wechselt das Präfix und erhält die aktuelle Seite sowie Suchparameter wie `q` und `type`.
 
+UI-Seiten liegen unter `app/[lang]/`. Die Pokémon-Detailseite liegt unter `app/[lang]/pokemon/[id]/page.tsx` und wird zum Beispiel über `/de/pokemon/25` aufgerufen. Wenn du einen bestehenden PR mit `main` abgleichst, übernimm Änderungen an `app/pokemon/[id]/page.tsx` an den neuen Dateipfad. API-Routen liegen unter `app/api/`.
+
 Die [Sprachkonfiguration](app/i18n/locales.ts) ordnet jedem URL-Code eine Formatierungs-Locale und den Anzeigenamen im Umschalter zu. [`getRouteContext()`](app/i18n/routeContext.ts) liest die aktive Sprache aus der Route und liefert `messages`, `routes` und `locale`. Dieselbe Locale steuert die Katalogauswahl, `<html lang>` und Datumsformate.
 
 - Pflege neue oder geänderte UI-Texte in allen registrierten Katalogen, etwa unter `auth`, `pokemon` oder `team`. Dazu gehören auch Platzhalter, Validierungs- und Fehlermeldungen, Seitenmetadaten und Beschriftungen für Screenreader.
