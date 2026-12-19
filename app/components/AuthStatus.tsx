@@ -3,11 +3,10 @@ import { auth } from "../lib/auth/server";
 import LogoutButton from "./LogoutButton";
 import NavLink from "./NavLink";
 import { connection } from "next/server";
-import { getMessages } from "@/app/i18n";
-import { routes } from "@/app/lib/routes";
+import { getRouteContext } from "@/app/i18n/routeContext";
 
 export default async function AuthStatus() {
-    const messages = getMessages();
+    const { messages, routes } = await getRouteContext();
     await connection();
     const { data: session } = await auth.getSession()
 

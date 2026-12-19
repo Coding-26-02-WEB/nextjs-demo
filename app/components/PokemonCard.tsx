@@ -2,19 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import PokemonTypeIcon from "./PokemonTypeIcon";
 import { typeBackgroundColors } from "@/app/utils/typeColors";
-import { getMessages } from "@/app/i18n";
-import { routes } from "@/app/lib/routes";
+import { getRouteContext } from "@/app/i18n/routeContext";
 
 export function getPokemonSpriteUrl(id: string | number) {
     return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
 }
 
-export default function PokemonCard({ id, name, types = [] }: {
+export default async function PokemonCard({ id, name, types = [] }: {
     id: string | number;
     name: string;
     types?: readonly string[];
 }) {
-    const messages = getMessages();
+    const { messages, routes } = await getRouteContext();
     const hasTypes = types.length > 0;
 
     return (

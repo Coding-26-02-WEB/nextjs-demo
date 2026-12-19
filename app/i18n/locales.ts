@@ -8,3 +8,7 @@ export type Locale = (typeof languageConfig)[Language]["locale"];
 
 export const supportedLanguages: readonly Language[] = Object.keys(languageConfig) as Language[];
 export const defaultLanguage: Language = "en";
+
+export function isLanguage(value: unknown): value is Language {
+    return typeof value === "string" && Object.hasOwn(languageConfig, value);
+}

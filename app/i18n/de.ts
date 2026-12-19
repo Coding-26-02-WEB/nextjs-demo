@@ -38,6 +38,7 @@ export const de = {
         logOut: "Abmelden",
         logInDescription: "Melde dich mit deinem Pokémon-Konto an.",
         invalidCredentials: "E-Mail-Adresse oder Passwort ist falsch.",
+        logInFailed: "Die Anmeldung ist fehlgeschlagen. Versuch es bitte erneut.",
         signUp: "Registrieren",
         signUpDescription: "Erstelle ein Pokémon-Konto.",
         name: "Name",
@@ -47,6 +48,7 @@ export const de = {
         createAccount: "Konto erstellen",
         creatingAccount: "Konto wird erstellt…",
         signUpFailed: "Die Registrierung ist fehlgeschlagen.",
+        emailAlreadyInUse: "Diese E-Mail-Adresse wird bereits verwendet.",
         noAccount: "Noch kein Konto?",
         alreadyHaveAccount: "Schon ein Konto?",
         validation: {

@@ -1,12 +1,12 @@
 import type { Language } from "@/app/i18n/locales";
 
-export function getRoutes(language?: Language) {
-    const prefix = language ? `/${language}` : "";
+export function getRoutes(language: Language) {
+    const prefix = `/${language}`;
     const pokemon = `${prefix}/pokemon`;
     const types = `${prefix}/types`;
 
     return {
-        home: prefix || "/",
+        home: prefix,
         pokemon,
         pokemonDetail: (id: string | number) => `${pokemon}/${encodeURIComponent(id)}`,
         types,
@@ -17,8 +17,6 @@ export function getRoutes(language?: Language) {
         signUp: `${prefix}/auth/sign-up`,
     };
 }
-
-export const routes = getRoutes();
 
 export function withSearchParams(pathname: string, searchParams: URLSearchParams): string {
     const query = searchParams.toString();
