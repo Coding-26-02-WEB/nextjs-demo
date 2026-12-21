@@ -4,6 +4,7 @@ import PokemonTypeIcon from "@/app/components/PokemonTypeIcon";
 import { typeBackgroundColors } from "@/app/utils/typeColors";
 import { Metadata } from "next";
 import { getRouteContext } from "@/app/i18n/routeContext";
+import { getDisplayNames } from "@/app/lib/pokemonNames";
 
 type TypeListResponse = {
     results: {
@@ -22,14 +23,18 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function TypePage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
-    const { messages, routes } = await getRouteContext();
+    const { language, messages, routes } = await getRouteContext();
     const { q } = await searchParams;
-    const res = await fetch("https://pokeapi.co/api/v2/type");
+    const [res, names] = await Promise.all([
+        fetch("https://pokeapi.co/api/v2/type"),
+        getDisplayNames(language),
+    ]);
     const { results }: TypeListResponse = await res.json();
 
-    const list = results.filter(type => 
-        type.name.toLowerCase().includes((q?.toLowerCase() ?? ""))
-    )
+    const query = q?.trim().toLowerCase() ?? "";
+    const list = results
+        .map((type) => ({ ...type, label: names.type(type.name) }))
+        .filter(({ name, label }) => name.toLowerCase().includes(query) || label.toLowerCase().includes(query));
 
     return (
         <div className="p-6 flex flex-col gap-3">
@@ -46,7 +51,7 @@ export default async function TypePage({ searchParams }: { searchParams: Promise
                                 className={`flex h-full flex-col items-center justify-center gap-2 rounded-xl p-4 text-center font-semibold capitalize text-white shadow-sm transition hover:-translate-y-1 hover:shadow-md hover:brightness-110 ${typeBackgroundColors[type.name] ?? "bg-gray-800"}`}
                             >
                                 <PokemonTypeIcon type={type.name} size={28} />
-                                <span>{type.name}</span>
+                                <span>{type.label}</span>
                             </Link>
                         </li>
                     );

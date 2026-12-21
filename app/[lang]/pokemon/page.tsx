@@ -1,5 +1,6 @@
 import PokemonCard from "@/app/components/PokemonCard";
 import { getTypesByPokemon } from "@/app/lib/pokemonTypes";
+import { getDisplayNames } from "@/app/lib/pokemonNames";
 import { getRouteContext } from "@/app/i18n/routeContext";
 import RandomButton from "./RandomButton";
 import Search from "./Search";
@@ -16,15 +17,19 @@ type PokemonListResponse = {
 export default async function PokemonPage({ searchParams }: { searchParams: Promise<{ q?: string, type?: string }> }) {
     const { messages, language } = await getRouteContext();
     const { q, type } = await searchParams;
-    const [res, typesByPokemon] = await Promise.all([
+    const [res, typesByPokemon, names] = await Promise.all([
         fetch("https://pokeapi.co/api/v2/pokemon?limit=150"),
         getTypesByPokemon().catch(() => undefined),
+        getDisplayNames(language),
     ]);
     const { results }: PokemonListResponse = await res.json();
 
-    const list = (await filterByType(results, type)).filter(pokemon =>
-        pokemon.name.toLowerCase().includes((q?.toLowerCase() ?? ""))
-    )
+    const query = q?.trim().toLowerCase() ?? "";
+    const list = (await filterByType(results, type))
+        .map((pokemon) => ({ ...pokemon, id: pokemon.url.split("/").filter(Boolean).pop() ?? pokemon.name }))
+        .filter(({ id, name }) =>
+            name.toLowerCase().includes(query) || names.pokemon(id, name).toLowerCase().includes(query)
+        );
 
     return (
         <div className="p-6 flex flex-col gap-3">
@@ -41,15 +46,12 @@ export default async function PokemonPage({ searchParams }: { searchParams: Prom
                         {messages.pokemon.noResults}
                     </p>
                 ) : (
-                    list.map((pokemon) => {
-                    const id = pokemon.url.split("/").filter(Boolean).pop();
-
-                    return (
+                    list.map(({ id, name }) => (
                         <li key={id}>
-                            <PokemonCard id={id!} name={pokemon.name} types={typesByPokemon?.get(pokemon.name)} />
+                            <PokemonCard id={id} name={name} types={typesByPokemon?.get(name)} />
                         </li>
-                    );
-                }))}
+                    ))
+                )}
             </ul>
         </div>
     )

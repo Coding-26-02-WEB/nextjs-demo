@@ -13,7 +13,7 @@ const fallbackGlowColor = "#94a3b8";
 type EvolutionOverviewProps = {
     species: string;
     heading: string;
-    stages: (EvolutionStage & { spriteUrl: string | null; label: string; href: string })[];
+    stages: (EvolutionStage & { displayName: string; spriteUrl: string | null; label: string; href: string })[];
 };
 
 function rememberEvolution(species: string) {
@@ -87,7 +87,7 @@ export default function EvolutionOverview({ species, heading, stages }: Evolutio
                                         className="mx-auto [image-rendering:pixelated]"
                                     />
                                 )}
-                                <span className="block whitespace-nowrap capitalize">{stage.name}</span>
+                                <span className="block whitespace-nowrap capitalize">{stage.displayName}</span>
                                 <span className="mt-1 whitespace-nowrap text-xs font-medium text-gray-600">
                                     {stage.label}
                                 </span>

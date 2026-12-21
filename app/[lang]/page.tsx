@@ -3,6 +3,7 @@ import Link from "next/link";
 import PokemonCard from "@/app/components/PokemonCard";
 import PokemonTypePill from "@/app/components/PokemonTypePill";
 import { getRouteContext } from "@/app/i18n/routeContext";
+import { getDisplayNames } from "@/app/lib/pokemonNames";
 
 const featuredPokemon = [
   { id: 1, name: "bulbasaur" },
@@ -17,7 +18,8 @@ const types = [
 ];
 
 export default async function Home() {
-  const { messages, routes } = await getRouteContext();
+  const { language, messages, routes } = await getRouteContext();
+  const names = await getDisplayNames(language);
   const features = [
     {
       href: routes.pokemon,
@@ -34,7 +36,7 @@ export default async function Home() {
   ];
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-col gap-16 px-6 py-12">
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 py-12">
       <section className="flex flex-col-reverse items-center gap-8 sm:flex-row sm:justify-between">
         <div className="text-center sm:text-left">
           <p className="text-sm font-semibold uppercase tracking-widest text-red-500">{messages.layout.title}</p>
@@ -62,7 +64,7 @@ export default async function Home() {
         <div className="flex h-56 w-56 shrink-0 items-center justify-center rounded-full bg-red-50 dark:bg-red-500/10">
           <Image
             src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"
-            alt="Pikachu"
+            alt={names.pokemon(25, "pikachu")}
             width={200}
             height={200}
             preload
