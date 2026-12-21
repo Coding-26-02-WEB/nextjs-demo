@@ -5,6 +5,7 @@ import { getRouteContext } from "@/app/i18n/routeContext";
 import RandomButton from "./RandomButton";
 import Search from "./Search";
 import TypeFilter from "./TypeFilter";
+import Pagination from "./Pagination";
 import { filterByType } from "./filterByType";
 
 type PokemonListResponse = {
@@ -14,11 +15,13 @@ type PokemonListResponse = {
     }[]
 }
 
-export default async function PokemonPage({ searchParams }: { searchParams: Promise<{ q?: string, type?: string }> }) {
+const PAGE_SIZE = 24;
+
+export default async function PokemonPage({ searchParams }: { searchParams: Promise<{ q?: string, type?: string, page?: string }> }) {
     const { messages, language } = await getRouteContext();
-    const { q, type } = await searchParams;
+    const { q, type, page: pageParam } = await searchParams;
     const [res, typesByPokemon, names] = await Promise.all([
-        fetch("https://pokeapi.co/api/v2/pokemon?limit=150"),
+        fetch("https://pokeapi.co/api/v2/pokemon?limit=100000"),
         getTypesByPokemon().catch(() => undefined),
         getDisplayNames(language),
     ]);
@@ -30,6 +33,10 @@ export default async function PokemonPage({ searchParams }: { searchParams: Prom
         .filter(({ id, name }) =>
             name.toLowerCase().includes(query) || names.pokemon(id, name).toLowerCase().includes(query)
         );
+
+    const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE)); // max(1, (1351/24=57)) => max(1,57)
+    const page = Math.min(Math.max(1, Math.floor(Number(pageParam)) || 1), totalPages);
+    const visible = list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
     return (
         <div className="p-6 flex flex-col gap-3">
@@ -46,13 +53,14 @@ export default async function PokemonPage({ searchParams }: { searchParams: Prom
                         {messages.pokemon.noResults}
                     </p>
                 ) : (
-                    list.map(({ id, name }) => (
+                    visible.map(({ id, name }) => (
                         <li key={id}>
                             <PokemonCard id={id} name={name} types={typesByPokemon?.get(name)} />
                         </li>
                     ))
                 )}
             </ul>
+            <Pagination page={page} totalPages={totalPages} q={q} type={type} />
         </div>
     )
 }

@@ -71,6 +71,12 @@ export const en = {
         typeListLabel: (types: readonly string[]) => `Types: ${types.join(", ")}`,
         allTypes: "All",
         backToList: "Back to the Pokémon list",
+        pagination: {
+            label: "Pages",
+            previous: "← Previous",
+            next: "Next →",
+            pageOf: (page: number, total: number) => `Page ${page} of ${total}`,
+        },
         evolution: {
             heading: "Evolution",
             stageLabel: (depth: number) => depth === 0 ? "Base form" : `Stage ${depth}`,
