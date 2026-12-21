@@ -3,6 +3,7 @@ import { getEvolutionStages } from "./evolution";
 import { getPokemonSpriteUrl } from "@/app/utils/pokemonSpriteUrl";
 import { notFound, redirect } from "next/navigation";
 import ShinyToggle from "./ShinyToggle";
+import CryButton from "./CryButton";
 import { addToTeam } from "@/app/lib/teamStore";
 import PokemonTypePill from "@/app/components/PokemonTypePill";
 import { PokeballPlaceholder } from "@/app/components/PokemonSprite";
@@ -23,6 +24,9 @@ type Pokemon = {
     sprites: {
         front_default: string | null
         front_shiny: string | null
+    }
+    cries: {
+        latest: string | null
     }
 }
 
@@ -109,6 +113,9 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
                         {messages.pokemon.addToTeam}
                     </button>
                 </form>
+                {pokemon.cries.latest && (
+                    <CryButton src={pokemon.cries.latest} label={messages.pokemon.playCry} />
+                )}
                 <ul className="flex flex-wrap justify-center gap-2">
                     {pokemon.types.map(({ type }) => (
                         <li key={type.name}>

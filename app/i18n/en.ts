@@ -64,6 +64,7 @@ export const en = {
         loading: "Loading Pokémon…",
         random: "Random Pokémon",
         addToTeam: "Add to your team",
+        playCry: "Play cry",
         notFound: "Pokémon not found",
         noResults: "No Pokémon found.",
         filterByType: "Filter by type",
