@@ -34,7 +34,7 @@ export default async function Home() {
   ];
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-col gap-16 px-6 py-12">
+    <main className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 py-12">
       <section className="flex flex-col-reverse items-center gap-8 sm:flex-row sm:justify-between">
         <div className="text-center sm:text-left">
           <p className="text-sm font-semibold uppercase tracking-widest text-red-500">{messages.layout.title}</p>

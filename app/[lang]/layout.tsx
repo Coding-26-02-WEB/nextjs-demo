@@ -43,7 +43,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     >
       <body className="min-h-full flex flex-col">
         <header className="sticky top-0 z-10 border-b border-zinc-200 bg-white/80 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/80">
-          <div className="mx-auto flex w-full max-w-2xl items-start gap-2 px-6 py-4 md:items-center">
+          <div className="mx-auto flex w-full max-w-6xl items-start gap-2 px-6 py-4 md:items-center">
             <div className="flex min-w-0 flex-1 flex-col md:flex-row md:items-center md:justify-between md:gap-4">
               <h1 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
                 <Link href={routes.home}>{messages.layout.title}</Link>
@@ -86,7 +86,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           {children}
         </ErrorMessagesProvider>
         <footer className="mt-auto border-t border-zinc-200 dark:border-zinc-800">
-          <div className="mx-auto flex w-full max-w-2xl flex-col items-center justify-between gap-3 px-6 py-6 text-sm text-zinc-500 sm:flex-row dark:text-zinc-400">
+          <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-3 px-6 py-6 text-sm text-zinc-500 sm:flex-row dark:text-zinc-400">
             <p>
               {messages.layout.dataFrom}{" "}
               <a
