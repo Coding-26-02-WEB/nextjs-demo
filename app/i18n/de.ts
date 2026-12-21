@@ -66,6 +66,7 @@ export const de = {
         loading: "Pokémon werden geladen…",
         random: "Zufälliges Pokémon",
         addToTeam: "Zu deinem Team hinzufügen",
+        playCry: "Ruf abspielen",
         notFound: "Pokémon nicht gefunden",
         noResults: "Keine Pokémon gefunden.",
         filterByType: "Nach Typ filtern",
