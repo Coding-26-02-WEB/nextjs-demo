@@ -9,7 +9,7 @@ export function getPokemonSpriteUrl(id: string | number) {
 }
 
 export default async function PokemonCard({ id, name, types = [] }: {
-    id: string | number;
+    id: string | number | null;
     name: string;
     types?: readonly string[];
 }) {
@@ -17,19 +17,23 @@ export default async function PokemonCard({ id, name, types = [] }: {
     const hasTypes = types.length > 0;
 
     return (
-        <Link href={routes.pokemonDetail(id)} className="block h-full">
+        <Link href={routes.pokemonDetail(id ?? name)} className="block h-full">
             <article className={`relative h-full rounded-xl border border-gray-200 bg-white px-4 pb-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md ${hasTypes ? "pt-9" : "pt-4"}`}>
-                <Image
-                    src={getPokemonSpriteUrl(id)}
-                    alt={name}
-                    width={96}
-                    height={96}
-                    unoptimized
-                    className="mx-auto h-24 w-24 object-contain [image-rendering:pixelated]"
-                />
-                <p className="text-xs text-gray-500">
-                    #{String(id).padStart(3, "0")}
-                </p>
+                {id != null && (
+                    <>
+                        <Image
+                            src={getPokemonSpriteUrl(id)}
+                            alt={name}
+                            width={96}
+                            height={96}
+                            unoptimized
+                            className="mx-auto h-24 w-24 object-contain [image-rendering:pixelated]"
+                        />
+                        <p className="text-xs text-gray-500">
+                            #{String(id).padStart(3, "0")}
+                        </p>
+                    </>
+                )}
                 <h3 className="mt-1 font-semibold capitalize text-gray-900">
                     {name}
                 </h3>
