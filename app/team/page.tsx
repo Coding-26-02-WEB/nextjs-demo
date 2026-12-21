@@ -30,7 +30,7 @@ export default async function TeamPage() {
     async function handleRemoveFromTeam(name: string) {
         "use server";
         const { data: session } = await auth.getSession();
-        if (!session) return null;
+        if (!session) return;
         await removeFromTeam(userId, name);
         revalidatePath("/team");
     }
