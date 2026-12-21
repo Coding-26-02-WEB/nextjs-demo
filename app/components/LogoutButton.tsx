@@ -2,12 +2,16 @@
 import { useRouter } from "next/navigation";
 import { authClient } from "../lib/auth/client";
 
-export default function LogoutButton({ label, className }: { label: string; className?: string }) {
+export default function LogoutButton({ label, redirectTo, className }: {
+    label: string;
+    redirectTo: string;
+    className?: string;
+}) {
     const router = useRouter();
 
     async function handleLogout() {
         await authClient.signOut();
-        router.replace("/");
+        router.replace(redirectTo);
         router.refresh();
     }
 
