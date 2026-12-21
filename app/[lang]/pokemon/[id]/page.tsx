@@ -9,6 +9,7 @@ import { PokeballPlaceholder } from "@/app/components/PokemonSprite";
 import { auth } from "@/app/lib/auth/server";
 import { revalidatePath } from "next/cache";
 import { getRouteContext } from "@/app/i18n/routeContext";
+import { getDisplayNames } from "@/app/lib/pokemonNames";
 
 type Pokemon = {
     name: string
@@ -26,23 +27,24 @@ type Pokemon = {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+    const { language, messages } = await getRouteContext();
     const { id } = await params;
     const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
     if (!res.ok) {
-        const { messages } = await getRouteContext();
         return {
             title: messages.pokemon.notFound,
         }
     }
     const pokemon: Pokemon = await res.json();
+    const names = await getDisplayNames(language);
 
     return {
-        title: `#${pokemon.id} ${pokemon.name}`,
+        title: `#${pokemon.id} ${names.pokemon(pokemon.id, pokemon.name)}`,
     }
 }
 
 export default async function PokemonDetailPage({ params }: { params: Promise<{ id: string }> }) {
-    const { messages, routes } = await getRouteContext();
+    const { language, messages, routes } = await getRouteContext();
     const signInHref = routes.signIn;
     const { id } = await params;
     const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
@@ -51,8 +53,14 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
     }
     const pokemon: Pokemon = await res.json();
 
-    const stages = (await getEvolutionStages(pokemon.species.name))?.map((stage) => ({
+    const [names, evolutionStages] = await Promise.all([
+        getDisplayNames(language),
+        getEvolutionStages(pokemon.species.name),
+    ]);
+    const displayName = names.pokemon(pokemon.id, pokemon.name);
+    const stages = evolutionStages?.map((stage) => ({
         ...stage,
+        displayName: names.pokemon(stage.routeId, stage.name),
         spriteUrl: /^\d+$/.test(stage.routeId) ? getPokemonSpriteUrl(stage.routeId) : null,
         label: messages.pokemon.evolution.stageLabel(stage.depth),
         href: routes.pokemonDetail(stage.routeId),
@@ -85,14 +93,14 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
                         <ShinyToggle
                             normal={pokemon.sprites.front_default}
                             shiny={pokemon.sprites.front_shiny}
-                            name={pokemon.name}
+                            name={displayName}
                         />
                     ) : (
                         <PokeballPlaceholder className="h-48 w-48" />
                     )}
                 </div>
                 <p className="text-sm text-gray-500">#{pokemon.id}</p>
-                <h3 className="mb-3 text-2xl font-bold capitalize text-gray-900">{pokemon.name}</h3>
+                <h3 className="mb-3 text-2xl font-bold capitalize text-gray-900">{displayName}</h3>
                 <form action={handleAddToTeam.bind(null, pokemon.name)} className="mb-4">
                     <button
                         type="submit"
