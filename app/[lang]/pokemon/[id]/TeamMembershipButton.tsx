@@ -25,7 +25,7 @@ export default function TeamMembershipButton({
             <form action={formAction}>
                 <button
                     type="submit"
-                    disabled={isInTeam || isPending}
+                    disabled={isPending}
                     aria-live="polite"
                     className="w-full cursor-pointer rounded-lg bg-red-500 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-red-600 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
                 >{messages.addToTeam}
