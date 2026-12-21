@@ -113,12 +113,12 @@ async function PokemonTypeContent({
     <main className="mx-auto min-h-screen max-w-6xl px-6 py-12">
       <Link
         href={routes.types}
-        className="text-sm font-medium text-blue-600 hover:underline"
+        className="text-sm font-medium text-black hover:underline"
       >
         {messages.types.allTypes}
       </Link>
 
-      <header className="mb-8 mt-6">
+      <header className="mb-8 mt-6 bg-gray-700 rounded-xl p-6">
         <p className="text-sm font-semibold uppercase tracking-widest text-gray-500">
           {messages.types.typeLabel(type.id)}
         </p>
