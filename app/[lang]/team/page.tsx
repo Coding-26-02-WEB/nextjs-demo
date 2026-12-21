@@ -56,7 +56,7 @@ export default async function TeamPage() {
         <div className="p-6">
             <h2 className="mb-4 text-2xl font-bold">
                 {messages.team.title}{" "}
-                <span className="text-base font-normal text-gray-500">({team.length})</span>
+                <span className="text-base font-normal text-gray-900">({team.length})</span>
             </h2>
 
             {team.length === 0 ? (
