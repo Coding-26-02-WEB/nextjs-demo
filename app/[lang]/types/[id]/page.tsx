@@ -110,7 +110,7 @@ async function PokemonTypeContent({
     : undefined;
 
   return (
-    <main className="mx-auto min-h-screen max-w-6xl px-6 py-12">
+    <main className="mx-auto min-h-screen w-full max-w-6xl px-6 py-12">
       <Link
         href={routes.types}
         className="text-sm font-medium text-black hover:underline"
@@ -196,7 +196,7 @@ export default async function PokemonTypePage({
   return (
     <Suspense
       fallback={
-        <main className="mx-auto min-h-screen max-w-6xl px-6 py-12">
+        <main className="mx-auto min-h-screen w-full max-w-6xl px-6 py-12">
           <p className="text-gray-500">{messages.types.loadingDetail}</p>
         </main>
       }
