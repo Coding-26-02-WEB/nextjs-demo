@@ -3,7 +3,8 @@ import { getEvolutionStages } from "./evolution";
 import { getPokemonSpriteUrl } from "@/app/components/PokemonCard";
 import { notFound, redirect } from "next/navigation";
 import ShinyToggle from "./ShinyToggle";
-import { addToTeam } from "@/app/lib/teamStore";
+import TeamMembershipButton from "./TeamMembershipButton";
+import { addToTeam, getTeam } from "@/app/lib/teamStore";
 import PokemonTypePill from "@/app/components/PokemonTypePill";
 import { auth } from "@/app/lib/auth/server";
 import { revalidatePath } from "next/cache";
@@ -49,6 +50,10 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
         notFound();
     }
     const pokemon: Pokemon = await res.json();
+    const { data: session } = await auth.getSession();
+    const isInTeam = session
+        ? (await getTeam(session.user.id)).some((member) => member.name === pokemon.name)
+        : false;
 
     const stages = (await getEvolutionStages(pokemon.species.name))?.map((stage) => ({
         ...stage,
@@ -57,13 +62,14 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
         href: routes.pokemonDetail(stage.routeId),
     }));
 
-    async function handleAddToTeam(name: string) {
+    async function handleAddToTeam(name: string, _isInTeam: boolean, _formData: FormData) {
         "use server";
         const { data: session } = await auth.getSession();
         if (!session) redirect(signInHref);
         const userId = session.user.id;
         await addToTeam(userId, name);
         revalidatePath("/[lang]/team", "page");
+        return true;
     }
 
     return <>
@@ -89,14 +95,15 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
             </div>
             <p className="text-sm text-gray-500">#{pokemon.id}</p>
             <h3 className="mb-3 text-2xl font-bold capitalize text-gray-900">{pokemon.name}</h3>
-            <form action={handleAddToTeam.bind(null, pokemon.name)} className="mb-4">
-                <button
-                    type="submit"
-                    className="w-full cursor-pointer rounded-lg bg-red-500 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-red-600 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
-                >
-                    {messages.pokemon.addToTeam}
-                </button>
-            </form>
+            <TeamMembershipButton
+                action={handleAddToTeam.bind(null, pokemon.name)}
+                isInTeam={isInTeam}
+                messages={{
+                    addToTeam: messages.pokemon.addToTeam,
+                    addingToTeam: messages.pokemon.addingToTeam,
+                    alreadyInTeam: messages.pokemon.alreadyInTeam,
+                }}
+            />
             <ul className="flex flex-wrap justify-center gap-2">
                 {pokemon.types.map(({ type }) => (
                     <li key={type.name}>
