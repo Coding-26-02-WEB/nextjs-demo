@@ -29,6 +29,7 @@ export default function PokemonSprite({ id, name }: { id: string | number; name:
             alt={name}
             width={96}
             height={96}
+            unoptimized
             className="mx-auto h-24 w-24 object-contain [image-rendering:pixelated]"
             onError={() => setFailed(true)}
         />

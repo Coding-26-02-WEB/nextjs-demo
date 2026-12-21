@@ -15,3 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Lokalisierung
+
+Beachte bei Änderungen an UI-Texten den Abschnitt [Lokalisierung in CONTRIBUTING.md](CONTRIBUTING.md#lokalisierung). Pflege auch Seitentitel, Platzhalter und zugängliche Beschriftungen im Katalog. Lade Texte auf dem Server über `getMessages()` aus `@/app/i18n` und übergib Client-Komponenten die benötigten Texte als Props. Die Fehlerseite erhält ihre Texte über den Kontext im Layout.

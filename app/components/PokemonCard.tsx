@@ -2,16 +2,18 @@ import Link from "next/link";
 import PokemonSprite from "./PokemonSprite";
 import PokemonTypeIcon from "./PokemonTypeIcon";
 import { typeBackgroundColors } from "@/app/utils/typeColors";
+import { getRouteContext } from "@/app/i18n/routeContext";
 
-export default function PokemonCard({ id, name, types = [] }: {
+export default async function PokemonCard({ id, name, types = [] }: {
     id: string | number;
     name: string;
     types?: readonly string[];
 }) {
+    const { messages, routes } = await getRouteContext();
     const hasTypes = types.length > 0;
 
     return (
-        <Link href={`/pokemon/${id}`} className="block h-full">
+        <Link href={routes.pokemonDetail(id)} className="block h-full">
             <article className={`relative h-full rounded-xl border border-gray-200 bg-white px-4 pb-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md ${hasTypes ? "pt-9" : "pt-4"}`}>
                 <PokemonSprite id={id} name={name} />
                 <p className="text-xs text-gray-500">
@@ -22,7 +24,7 @@ export default function PokemonCard({ id, name, types = [] }: {
                 </h3>
                 {hasTypes && (
                     <div className="absolute top-2 left-2 flex gap-1">
-                        <span className="sr-only">Types: {types.join(", ")}</span>
+                        <span className="sr-only">{messages.pokemon.typeListLabel(types)}</span>
                         {types.map((type) => (
                             <span
                                 key={type}
