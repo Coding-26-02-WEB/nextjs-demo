@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { revalidatePath } from "next/cache";
 import { auth } from "../lib/auth/server";
 import PokemonCard from "@/app/components/PokemonCard";
-import { redirect } from "next/navigation";
+
 
 export const metadata: Metadata = {
   title: "Mein Pokemon Team",
@@ -19,8 +19,8 @@ async function getPokemonId(name: string): Promise<number> {
 export default async function TeamPage() {
 
     const { data: session } = await auth.getSession();
-    if (!session) redirect("/auth/sign-in");
-    const userId = session!.user.id;
+    if (!session) return null;
+    const userId = session.user.id;
 
     const names = await getTeam(userId);
     const team = await Promise.all(
@@ -29,6 +29,8 @@ export default async function TeamPage() {
 
     async function handleRemoveFromTeam(name: string) {
         "use server";
+        const { data: session } = await auth.getSession();
+        if (!session) return null;
         await removeFromTeam(userId, name);
         revalidatePath("/team");
     }
