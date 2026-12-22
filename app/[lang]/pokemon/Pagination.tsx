@@ -7,14 +7,16 @@ type Props = {
     totalPages: number;
     q?: string;
     type?: string;
+    perPage?: number;
 };
 
-// Builds the URL for a page. Search (q) and type filter stay, only the page changes.
+// Builds the URL for a page. Search (q), type filter and perPage stay, only the page changes.
 // Page 1 has no `page` parameter, so /pokemon and /pokemon?page=1 are the same URL.
-function buildHref(pathname: string, page: number, q: string | undefined, type: string | undefined) {
+function buildHref(pathname: string, page: number, q: string | undefined, type: string | undefined, perPage: number | undefined) {
     const params = new URLSearchParams();
     if (type) params.set("type", type);
     if (q) params.set("q", q);
+    if (perPage) params.set("perPage", String(perPage));
     if (page > 1) params.set("page", String(page));
 
     return withSearchParams(pathname, params);
@@ -25,7 +27,7 @@ const activeStyle = "bg-white text-zinc-900 transition hover:bg-zinc-200 active:
 const disabledStyle = "bg-white/20 text-white/50 cursor-not-allowed";
 
 // Server Component: "Previous", "Page X of Y", "Next".
-export default async function Pagination({ page, totalPages, q, type }: Props) {
+export default async function Pagination({ page, totalPages, q, type, perPage }: Props) {
     const { messages, routes } = await getRouteContext();
     const { label, previous, next, pageOf } = messages.pokemon.pagination;
 
@@ -37,7 +39,7 @@ export default async function Pagination({ page, totalPages, q, type }: Props) {
     return (
         <nav aria-label={label} className="mt-4 flex items-center justify-center gap-4">
             {hasPrevious ? (
-                <Link href={buildHref(routes.pokemon, page - 1, q, type)} rel="prev" className={`${buttonStyle} ${activeStyle}`}>
+                <Link href={buildHref(routes.pokemon, page - 1, q, type, perPage)} rel="prev" className={`${buttonStyle} ${activeStyle}`}>
                     {previous}
                 </Link>
             ) : (
@@ -47,7 +49,7 @@ export default async function Pagination({ page, totalPages, q, type }: Props) {
             <p className="text-sm">{pageOf(page, totalPages)}</p>
 
             {hasNext ? (
-                <Link href={buildHref(routes.pokemon, page + 1, q, type)} rel="next" className={`${buttonStyle} ${activeStyle}`}>
+                <Link href={buildHref(routes.pokemon, page + 1, q, type, perPage)} rel="next" className={`${buttonStyle} ${activeStyle}`}>
                     {next}
                 </Link>
             ) : (
