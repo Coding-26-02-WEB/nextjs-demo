@@ -28,6 +28,10 @@ type PokemonTypeResponse = {
   damage_relations: {
     double_damage_to: TypeRelation[];
     double_damage_from: TypeRelation[];
+    half_damage_to: TypeRelation[];
+    half_damage_from: TypeRelation[];
+    no_damage_to: TypeRelation[];
+    no_damage_from: TypeRelation[];
   };
   pokemon: Array<{
     pokemon: {
@@ -149,6 +153,22 @@ async function PokemonTypeContent({
           {
             title: messages.types.weakAgainst,
             relations: type.damage_relations.double_damage_from,
+          },
+          {
+            title: messages.types.dealsHalfDamageTo,
+            relations: type.damage_relations.half_damage_to,
+          },
+          {
+            title: messages.types.takesHalfDamageFrom,
+            relations: type.damage_relations.half_damage_from,
+          },
+          {
+            title: messages.types.dealsNoDamageTo,
+            relations: type.damage_relations.no_damage_to,
+          },
+          {
+            title: messages.types.takesNoDamageFrom,
+            relations: type.damage_relations.no_damage_from,
           },
         ].map(({ title, relations }) => (
           <div key={title}>
