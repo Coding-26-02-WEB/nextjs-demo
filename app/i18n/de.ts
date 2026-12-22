@@ -68,6 +68,7 @@ export const de = {
         addToTeam: "Zu deinem Team hinzufügen",
         addingToTeam: "Wird hinzugefügt…",
         alreadyInTeam: "Im Team ✓",
+        playCry: "Ruf abspielen",
         notFound: "Pokémon nicht gefunden",
         noResults: "Keine Pokémon gefunden.",
         filterByType: "Nach Typ filtern",

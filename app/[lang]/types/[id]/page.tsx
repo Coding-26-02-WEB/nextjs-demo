@@ -6,7 +6,9 @@ import { typeTextColors } from "@/app/utils/typeColors";
 import PokemonCard from "@/app/components/PokemonCard";
 import PokemonTypePill from "@/app/components/PokemonTypePill";
 import { getTypesByPokemon } from "@/app/lib/pokemonTypes";
+import { getDisplayNames } from "@/app/lib/pokemonNames";
 import { getRouteContext } from "@/app/i18n/routeContext";
+import { isLanguage } from "@/app/i18n/locales";
 
 type TypeListResponse = {
   results: {
@@ -81,14 +83,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ lang: string; id: string }>;
 }): Promise<Metadata> {
   "use cache";
 
-  const { id } = await params;
-  const type = await getPokemonType(id);
-
-  const title = type.name.charAt(0).toUpperCase() + type.name.slice(1);
+  const { lang, id } = await params;
+  if (!isLanguage(lang)) notFound();
+  const [type, names] = await Promise.all([getPokemonType(id), getDisplayNames(lang)]);
+  const title = names.type(type.name);
 
   return { title };
 }
@@ -98,9 +100,9 @@ async function PokemonTypeContent({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const { messages, routes } = await getRouteContext();
+  const { language, messages, routes } = await getRouteContext();
   const { id } = await params;
-  const type = await getPokemonType(id);
+  const [type, names] = await Promise.all([getPokemonType(id), getDisplayNames(language)]);
   const pokemon = type.pokemon
     .map(({ pokemon: entry }) => ({ ...entry, id: getPokemonId(entry.url) }))
     .filter((entry) => entry.id)
@@ -110,7 +112,7 @@ async function PokemonTypeContent({
     : undefined;
 
   return (
-    <main className="mx-auto min-h-screen max-w-6xl px-6 py-12">
+    <main className="mx-auto min-h-screen w-full max-w-6xl px-6 py-12">
       <Link
         href={routes.types}
         className="text-sm font-medium text-black hover:underline"
@@ -125,7 +127,7 @@ async function PokemonTypeContent({
         <h1
           className={`mt-2 text-4xl font-bold capitalize ${typeTextColors[type.name] ?? "text-gray-900"}`}
         >
-          {type.name}
+          {names.type(type.name)}
         </h1>
         <p className={`mt-2 ${typeTextColors[type.name] ?? "text-gray-900"}`}>
           {messages.types.pokemonCount(pokemon.length)}
@@ -196,7 +198,7 @@ export default async function PokemonTypePage({
   return (
     <Suspense
       fallback={
-        <main className="mx-auto min-h-screen max-w-6xl px-6 py-12">
+        <main className="mx-auto min-h-screen w-full max-w-6xl px-6 py-12">
           <p className="text-gray-500">{messages.types.loadingDetail}</p>
         </main>
       }
