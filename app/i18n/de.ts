@@ -80,6 +80,7 @@ export const de = {
             previous: "← Zurück",
             next: "Weiter →",
             pageOf: (page: number, total: number) => `Seite ${page} von ${total}`,
+            perPage: "Pro Seite",
         },
         evolution: {
             heading: "Entwicklung",
