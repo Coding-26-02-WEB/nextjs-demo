@@ -76,6 +76,7 @@ export const en = {
             previous: "← Previous",
             next: "Next →",
             pageOf: (page: number, total: number) => `Page ${page} of ${total}`,
+            perPage: "Per page",
         },
         evolution: {
             heading: "Evolution",
