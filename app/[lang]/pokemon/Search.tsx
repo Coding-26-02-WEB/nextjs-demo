@@ -35,6 +35,8 @@ export default function Search({ label, placeholder }: { label: string; placehol
       const params = new URLSearchParams(searchParams.toString());
       if (query) params.set("q", query);
       else params.delete("q");
+      // New search → start again on page 1.
+      params.delete("page");
 
       lastSentURL.current = query;
       router.replace(withSearchParams(pathname, params), {
