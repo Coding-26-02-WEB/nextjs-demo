@@ -46,6 +46,28 @@ export default async function TeamPage() {
         }))
     );
 
+    const groupedTeam = new Map<number, {
+        id: number;
+        name: string;
+        pokemonId: number;
+        types?: string[];
+        count: number;
+    }>();
+
+    for (const member of team) {
+        const existing = groupedTeam.get(member.pokemonId);
+        if (existing) {
+            existing.count += 1;
+        } else {
+            groupedTeam.set(member.pokemonId, {
+                ...member,
+                count: 1,
+            });
+        }
+    }
+
+    const groupedMembers = [...groupedTeam.values()];
+
     const { weaknesses, resistances } = await getTeamDamageRelations(
         team.map(({ types }) => types ?? [])
     );
@@ -103,9 +125,9 @@ export default async function TeamPage() {
                 </p>
             ) : (
                 <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-                    {team.map(({ id, name, pokemonId, types }) => (
-                        <li key={id} className="flex flex-col gap-2">
-                            <PokemonCard id={pokemonId} name={name} types={types} />
+                    {groupedMembers.map(({ id, name, pokemonId, types, count }) => (
+                        <li key={pokemonId} className="flex flex-col gap-2">
+                            <PokemonCard id={pokemonId} name={name} types={types} count={count} />
                             <form action={handleRemoveFromTeam.bind(null, id)}>
                                 <button
                                     type="submit"

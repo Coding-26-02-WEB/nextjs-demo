@@ -82,6 +82,7 @@ export const ja = {
             previous: "← 前へ",
             next: "次へ →",
             pageOf: (page: number, total: number) => `全${total}ページ中${page}ページ目`,
+            perPage: "1ページの件数",
         },
         evolution: {
             heading: "進化",
@@ -112,6 +113,7 @@ export const ja = {
         loading: "チームを読み込み中…",
         empty: "チームにはまだポケモンがいません。ポケモンを追加しましょう！",
         remove: "チームから外す",
+        stackCount: (count: number) => `同じポケモン${count}匹のスタック`,
         weaknesses: "弱点",
         resistances: "耐性",
         weaknessMultiplier: "×2",
