@@ -6,11 +6,30 @@ import { Metadata } from "next";
 import { getRouteContext } from "@/app/i18n/routeContext";
 import { getDisplayNames } from "@/app/lib/pokemonNames";
 
+type TypeListEntry = {
+    name: string
+    url: string
+}
+
 type TypeListResponse = {
-    results: {
-        name: string
-        url: string
-    }[]
+    results: TypeListEntry[]
+}
+
+// The /type list itself does not say whether a type has any Pokémon
+// (e.g. "stellar" and "unknown" have none). Fetch each type's detail
+// and keep only types with at least one Pokémon. On fetch failure the
+// type is kept, so a transient PokeAPI error never hides a real type.
+async function hasPokemon(type: TypeListEntry): Promise<boolean> {
+    try {
+        const detail = await fetch(`https://pokeapi.co/api/v2/type/${encodeURIComponent(type.name)}`, {
+            next: { revalidate: 3600 },
+        })
+        if (!detail.ok) return true
+        const data = await detail.json()
+        return Array.isArray(data.pokemon) && data.pokemon.length > 0
+    } catch {
+        return true
+    }
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,13 +45,21 @@ export default async function TypePage({ searchParams }: { searchParams: Promise
     const { language, messages, routes } = await getRouteContext();
     const { q } = await searchParams;
     const [res, names] = await Promise.all([
-        fetch("https://pokeapi.co/api/v2/type"),
+        fetch("https://pokeapi.co/api/v2/type", { next: { revalidate: 3600 } }),
         getDisplayNames(language),
     ]);
     const { results }: TypeListResponse = await res.json();
 
+    // Hide types without any Pokémon (e.g. "stellar" and "unknown").
+    const withPokemon = await Promise.all(
+        results.map(async (type) => ((await hasPokemon(type)) ? type : null)),
+    );
+    const available = withPokemon.filter(
+        (type): type is TypeListEntry => type !== null,
+    );
+
     const query = q?.trim().toLowerCase() ?? "";
-    const list = results
+    const list = available
         .map((type) => ({ ...type, label: names.type(type.name) }))
         .filter(({ name, label }) => name.toLowerCase().includes(query) || label.toLowerCase().includes(query));
 
