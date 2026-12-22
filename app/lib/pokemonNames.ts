@@ -83,7 +83,7 @@ export const getDisplayNames = cache(async (language: Language) => {
     }
 
     return {
-        pokemon: (id: string | number, apiName: string) => resolve(names?.pokemon.get(Number(id)), apiName),
+        pokemon: (id: string | number | null, apiName: string) => resolve(id == null ? undefined : names?.pokemon.get(Number(id)), apiName),
         type: (apiName: string) => resolve(names?.types.get(apiName), apiName),
     };
 });

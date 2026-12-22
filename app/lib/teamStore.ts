@@ -19,7 +19,7 @@ export async function getTeam(userId: string): Promise<TeamMember[]> {
     }));
 }
 
-export async function addToTeam(userId: string, name: string, pokemonId: string) {
+export async function addToTeam(userId: string, name: string, pokemonId: string | number) {
     await sql`INSERT INTO team (name, user_id, pokemon_id) VALUES (${name}, ${userId}, ${pokemonId})`;
 }
 

@@ -13,13 +13,14 @@ export default async function PokemonCard({ id, name, types = [] }: {
     const { language, messages, routes } = await getRouteContext();
     const names = await getDisplayNames(language);
     const displayName = names.pokemon(id, name);
+    const routeId = id ?? name;
     const typeLabels = types.map((type) => ({ type, label: names.type(type) }));
     const hasTypes = typeLabels.length > 0;
 
     return (
-        <Link href={routes.pokemonDetail(id ?? name)} className="block h-full">
+        <Link href={routes.pokemonDetail(routeId)} className="block h-full">
             <article className={`relative h-full rounded-xl border border-gray-200 bg-white px-4 pb-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md ${hasTypes ? "pt-9" : "pt-4"}`}>
-                <PokemonSprite id={id} name={displayName} />
+                <PokemonSprite id={routeId} name={displayName} />
                 <p className="text-xs text-gray-500">
                     #{String(id).padStart(3, "0")}
                 </p>

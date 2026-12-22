@@ -80,7 +80,7 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
         const { data: session } = await auth.getSession();
         if (!session) redirect(signInHref);
         const userId = session.user.id;
-        await addToTeam(userId, name, pokemonId);
+        await addToTeam(userId, name, pokemon.id);
         revalidatePath("/[lang]/team", "page");
         return true;
     }
