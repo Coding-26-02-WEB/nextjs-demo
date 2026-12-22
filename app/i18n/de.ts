@@ -115,6 +115,7 @@ export const de = {
         loading: "Team wird geladen…",
         empty: "Dein Team ist leer. Füge Pokémon hinzu!",
         remove: "Entfernen",
+        stackCount: (count: number) => `Stapel mit ${count} identischen Pokémon`,
         weaknesses: "Schwächen",
         resistances: "Resistenzen",
         weaknessMultiplier: "x2",

@@ -113,6 +113,7 @@ export const en = {
         loading: "Loading team…",
         empty: "Your team is empty. Add some Pokémon!",
         remove: "Remove",
+        stackCount: (count: number) => `Stack of ${count} identical Pokémon`,
         weaknesses: "Weaknesses",
         resistances: "Resistances",
         weaknessMultiplier: "x2",
