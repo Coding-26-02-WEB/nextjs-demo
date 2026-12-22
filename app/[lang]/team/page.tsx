@@ -1,4 +1,6 @@
 import { getTeam, removeFromTeam } from "@/app/lib/teamStore";
+import { getTeamDamageRelations } from "./weaknesses";
+import PokemonTypePill from "@/app/components/PokemonTypePill";
 import { Metadata } from "next";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -44,6 +46,10 @@ export default async function TeamPage() {
         }))
     );
 
+    const { weaknesses, resistances } = await getTeamDamageRelations(
+        team.map(({ types }) => types ?? [])
+    );
+
     async function handleRemoveFromTeam(id: number) {
         "use server";
         const { data: session } = await auth.getSession();
@@ -58,6 +64,38 @@ export default async function TeamPage() {
                 {messages.team.title}{" "}
                 <span className="text-base font-normal text-gray-900">({team.length})</span>
             </h2>
+
+            {weaknesses.length > 0 && (
+                <section className="mb-6 p-4">
+                    <h3 className="mb-3 text-lg font-semibold">{messages.team.weaknesses}</h3>
+                    <ul className="flex flex-wrap gap-2">
+                        {weaknesses.map((type) => (
+                            <li key={type} className="flex items-center gap-2">
+                                <PokemonTypePill type={type} />
+                                <span className="text-sm text-gray-500 dark:text-gray-400">
+                                    {messages.team.weaknessMultiplier}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
+
+            {resistances.length > 0 && (
+                <section className="mb-6 p-4">
+                    <h3 className="mb-3 text-lg font-semibold">{messages.team.resistances}</h3>
+                    <ul className="flex flex-wrap gap-2">
+                        {resistances.map((type) => (
+                            <li key={type} className="flex items-center gap-2">
+                                <PokemonTypePill type={type} />
+                                <span className="text-sm text-gray-500 dark:text-gray-400">
+                                    {messages.team.resistanceMultiplier}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
 
             {team.length === 0 ? (
                 <p className="rounded-lg border border-dashed border-gray-300 p-6 text-center text-gray-500">
