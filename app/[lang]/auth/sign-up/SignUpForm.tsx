@@ -11,7 +11,9 @@ type SignUpMessages = Pick<
     MessageCatalog["auth"],
     | "signUp"
     | "name"
+    | "namePlaceholder"
     | "email"
+    | "emailPlaceholder"
     | "password"
     | "signUpPasswordPlaceholder"
     | "creatingAccount"
@@ -58,7 +60,7 @@ export function SignUpForm({ action, messages, signInHref }: {
                     name="name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Ash Ketchum"
+                    placeholder={messages.namePlaceholder}
                     required
                     className="rounded-lg border border-gray-300 px-3 py-2 font-normal text-gray-900 placeholder:text-gray-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/30"
                 />
@@ -76,7 +78,7 @@ export function SignUpForm({ action, messages, signInHref }: {
                     name="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="ash@pallet.town"
+                    placeholder={messages.emailPlaceholder}
                     required
                     className="rounded-lg border border-gray-300 px-3 py-2 font-normal text-gray-900 placeholder:text-gray-400 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/30"
                 />

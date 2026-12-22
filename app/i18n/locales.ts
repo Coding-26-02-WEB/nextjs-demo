@@ -1,6 +1,7 @@
 export const languageConfig = {
     en: { locale: "en-US", label: "English" },
     de: { locale: "de-DE", label: "Deutsch" },
+    ja: { locale: "ja-JP", label: "日本語" },
 } as const satisfies Record<string, { locale: string; label: string }>;
 
 export type Language = keyof typeof languageConfig;

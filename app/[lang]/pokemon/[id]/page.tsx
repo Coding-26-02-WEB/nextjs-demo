@@ -110,7 +110,7 @@ export default async function PokemonDetailPage({ params }: { params: Promise<{ 
                     )}
                 </div>
                 <p className="text-sm text-gray-500">#{pokemon.id}</p>
-                <h3 className="mb-3 text-2xl font-bold capitalize text-gray-900">{pokemon.name}</h3>
+                <h3 className="mb-3 text-2xl font-bold capitalize text-gray-900">{displayName}</h3>
                 <TeamMembershipButton
                     action={handleAddToTeam.bind(null, pokemon.name)}
                     isInTeam={isInTeam}

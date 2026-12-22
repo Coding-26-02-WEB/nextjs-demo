@@ -22,7 +22,9 @@ export default async function SignUpPage() {
             messages={{
                 signUp: auth.signUp,
                 name: auth.name,
+                namePlaceholder: auth.namePlaceholder,
                 email: auth.email,
+                emailPlaceholder: auth.emailPlaceholder,
                 password: auth.password,
                 signUpPasswordPlaceholder: auth.signUpPasswordPlaceholder,
                 creatingAccount: auth.creatingAccount,

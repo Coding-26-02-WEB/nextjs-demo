@@ -8,7 +8,7 @@ Beschreibe im Pull Request kurz die Änderung und wie du sie geprüft hast. Verl
 
 ## Lokalisierung
 
-Die UI ist auf Englisch unter `/en` und auf Deutsch unter `/de` erreichbar. Bestehende Links ohne Sprachpräfix leiten auf die Standardsprache Englisch weiter. Der Sprachumschalter im Header wechselt das Präfix und erhält die aktuelle Seite sowie Suchparameter wie `q` und `type`.
+Die UI ist auf Englisch unter `/en`, auf Deutsch unter `/de` und auf Japanisch unter `/ja` erreichbar. Bestehende Links ohne Sprachpräfix leiten auf die Standardsprache Englisch weiter. Der Sprachumschalter im Header wechselt das Präfix und erhält die aktuelle Seite sowie Suchparameter wie `q` und `type`.
 
 UI-Seiten liegen unter `app/[lang]/`. Die Pokémon-Detailseite liegt unter `app/[lang]/pokemon/[id]/page.tsx` und wird zum Beispiel über `/de/pokemon/25` aufgerufen. Wenn du einen bestehenden PR mit `main` abgleichst, übernimm Änderungen an `app/pokemon/[id]/page.tsx` an den neuen Dateipfad. API-Routen liegen unter `app/api/`.
 
