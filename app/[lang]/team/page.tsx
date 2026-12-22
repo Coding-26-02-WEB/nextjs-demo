@@ -17,19 +17,6 @@ export async function generateMetadata(): Promise<Metadata> {
     };
 }
 
-async function getTeamPokemon(name: string) {
-    const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(name)}`);
-    const pokemon: {
-        id: number;
-        types?: { slot: number; type: { name: string } }[];
-    } = await res.json();
-
-    return {
-        pokemonId: pokemon.id,
-        types: pokemon.types?.sort((a, b) => a.slot - b.slot).map(({ type }) => type.name),
-    };
-}
-
 export default async function TeamPage() {
     const { messages, routes } = await getRouteContext();
     const signInHref = routes.signIn;
@@ -37,14 +24,7 @@ export default async function TeamPage() {
     const { data: session } = await auth.getSession();
     if (!session) redirect(signInHref);
 
-    const members = await getTeam(session.user.id);
-    const team = await Promise.all(
-        members.map(async ({ id, name }) => ({
-            id,
-            name,
-            ...(await getTeamPokemon(name)),
-        }))
-    );
+    const team = await getTeam(session.user.id);
 
     const { weaknesses, resistances } = await getTeamDamageRelations(
         team.map(({ types }) => types ?? [])
@@ -103,9 +83,9 @@ export default async function TeamPage() {
                 </p>
             ) : (
                 <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-                    {team.map(({ id, name, pokemonId, types }) => (
+                    {team.map(({ id, name, pokemonId }) => (
                         <li key={id} className="flex flex-col gap-2">
-                            <PokemonCard id={pokemonId} name={name} types={types} />
+                            <PokemonCard id={pokemonId} name={name} />
                             <form action={handleRemoveFromTeam.bind(null, id)}>
                                 <button
                                     type="submit"
