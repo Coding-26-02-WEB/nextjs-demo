@@ -104,6 +104,10 @@ export const en = {
         loading: "Loading team…",
         empty: "Your team is empty. Add some Pokémon!",
         remove: "Remove",
+        weaknesses: "Weaknesses",
+        resistances: "Resistances",
+        weaknessMultiplier: "x2",
+        resistanceMultiplier: "x1/2",
     },
     profile: {
         loading: "Loading profile…",
