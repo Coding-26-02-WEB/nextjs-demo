@@ -23,6 +23,7 @@ export default async function SignInPage() {
                 logIn: auth.logIn,
                 loggingIn: auth.loggingIn,
                 email: auth.email,
+                emailPlaceholder: auth.emailPlaceholder,
                 password: auth.password,
                 noAccount: auth.noAccount,
                 signUp: auth.signUp,

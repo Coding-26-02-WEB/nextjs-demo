@@ -19,7 +19,7 @@ export const en = {
         features: {
             pokemon: {
                 title: "Browse Pokémon",
-                description: "Search the first 150 Pokémon and open any of them to see its details and shiny sprite.",
+                description: "Search all Pokémon and open any of them to see its details and shiny sprite.",
             },
             types: {
                 title: "Explore types",
@@ -41,7 +41,9 @@ export const en = {
         signUp: "Sign up",
         signUpDescription: "Create a Pokémon account.",
         name: "Name",
+        namePlaceholder: "Ash Ketchum",
         email: "Email",
+        emailPlaceholder: "ash@pallet.town",
         password: "Password",
         signUpPasswordPlaceholder: "At least 8 characters",
         createAccount: "Create account",
@@ -58,7 +60,7 @@ export const en = {
     },
     pokemon: {
         listTitle: "Pokémon list",
-        listDescription: "Browse and search the first 150 Pokémon.",
+        listDescription: "Browse and search all Pokémon.",
         searchLabel: "Search Pokémon",
         searchPlaceholder: "Search Pokémon…",
         loading: "Loading Pokémon…",

@@ -21,7 +21,7 @@ export const de = {
         features: {
             pokemon: {
                 title: "Pokémon entdecken",
-                description: "Durchsuche die ersten 150 Pokémon und öffne ihre Detailseiten, um auch ihre schillernden Sprites zu sehen.",
+                description: "Durchsuche alle Pokémon und öffne ihre Detailseiten, um auch ihre schillernden Sprites zu sehen.",
             },
             types: {
                 title: "Typen entdecken",
@@ -43,7 +43,9 @@ export const de = {
         signUp: "Registrieren",
         signUpDescription: "Erstelle ein Pokémon-Konto.",
         name: "Name",
+        namePlaceholder: "Ash Ketchum",
         email: "E-Mail-Adresse",
+        emailPlaceholder: "ash@pallet.town",
         password: "Passwort",
         signUpPasswordPlaceholder: "Mindestens 8 Zeichen",
         createAccount: "Konto erstellen",
@@ -60,7 +62,7 @@ export const de = {
     },
     pokemon: {
         listTitle: "Pokémon-Liste",
-        listDescription: "Durchsuche die ersten 150 Pokémon.",
+        listDescription: "Durchsuche alle Pokémon.",
         searchLabel: "Pokémon suchen",
         searchPlaceholder: "Pokémon suchen…",
         loading: "Pokémon werden geladen…",

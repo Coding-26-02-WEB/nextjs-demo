@@ -2,6 +2,7 @@ import "server-only";
 
 import { de } from "./de";
 import { en } from "./en";
+import { ja } from "./ja";
 import { defaultLanguage, languageConfig, supportedLanguages, type Language, type Locale } from "./locales";
 
 export type { Locale } from "./locales";
@@ -10,6 +11,7 @@ export type MessageCatalog = typeof en;
 const catalogs = {
     en,
     de,
+    ja,
 } satisfies Record<Language, MessageCatalog>;
 
 const catalogsByLocale = new Map<Locale, MessageCatalog>(
